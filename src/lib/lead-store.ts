@@ -29,7 +29,15 @@ export async function saveLead(lead: LeadPayload): Promise<{ stored: boolean; du
   };
 
   if (storeIsDurable) {
-    const written = await insertRow("leads", row);
+    // Postgres columns are snake_case; the app speaks camelCase.
+    const written = await insertRow("leads", {
+      email: row.email,
+      name: row.name,
+      monthly_spend: row.monthlySpend,
+      monthly_saving: row.monthlySaving,
+      workloads: row.workloads,
+      created_at: row.createdAt,
+    });
     if (written) return { stored: true, durable: true };
   }
 
