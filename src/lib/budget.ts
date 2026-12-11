@@ -1,4 +1,4 @@
-import { readRow, storeIsDurable, upsertRow } from "./store";
+import { callRpc, storeIsDurable } from "./store";
 
 /**
  * The language model is the only thing here that costs money per use, so it
@@ -34,18 +34,19 @@ export function resetBudgetForTests(): void {
 export async function spentToday(now: Date = new Date()): Promise<number> {
   const day = dayKey(now);
   if (storeIsDurable) {
-    const row = await readRow<{ usd: number }>(`daily_spend?day=eq.${day}&select=usd`);
-    if (row) return Number(row.usd) || 0;
+    const total = await callRpc<number>("spend_today");
+    if (typeof total === "number") return total;
   }
   return memory.get(day) ?? 0;
 }
 
 export async function charge(usd: number, now: Date = new Date()): Promise<void> {
   const day = dayKey(now);
-  const total = (memory.get(day) ?? 0) + usd;
-  memory.set(day, total);
+  memory.set(day, (memory.get(day) ?? 0) + usd);
   if (storeIsDurable) {
-    await upsertRow("daily_spend", { day, usd: total });
+    // The database adds it in one statement, so two requests cannot overwrite
+    // each other the way a read-then-write would.
+    await callRpc<number>("add_spend", { amount: Number(usd.toFixed(6)) });
   }
 }
 

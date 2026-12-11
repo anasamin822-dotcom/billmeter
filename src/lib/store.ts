@@ -8,7 +8,7 @@
  * that their email was kept.
  */
 const baseUrl = (process.env.SUPABASE_URL ?? "").replace(/\/+$/, "");
-const serviceKey = process.env.SUPABASE_SERVICE_KEY ?? "";
+const serviceKey = process.env.SUPABASE_SERVICE_KEY ?? process.env.SUPABASE_KEY ?? "";
 
 export const storeIsDurable = Boolean(baseUrl && serviceKey);
 
@@ -45,6 +45,22 @@ export async function readRow<T>(path: string): Promise<T | null> {
     if (!response.ok) return null;
     const rows = (await response.json()) as T[];
     return rows[0] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function callRpc<T>(fn: string, args: Record<string, unknown> = {}): Promise<T | null> {
+  if (!storeIsDurable) return null;
+  try {
+    const response = await fetch(`${baseUrl}/rest/v1/rpc/${fn}`, {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify(args),
+      signal: AbortSignal.timeout(6_000),
+    });
+    if (!response.ok) return null;
+    return (await response.json()) as T;
   } catch {
     return null;
   }
