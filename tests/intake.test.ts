@@ -54,3 +54,32 @@ describe("intake validation", () => {
     expect(result.ok).toBe(false);
   });
 });
+
+describe("case from the model", () => {
+  it("accepts provider and model names the way a model writes them", () => {
+    const parsed = parseIntake({
+      lines: [
+        {
+          label: "Support bot",
+          provider: "OpenAI",
+          modelId: "GPT-6.2-Sol",
+          requestsPerMonth: 40000,
+          avgInputTokens: 2000,
+          avgOutputTokens: 400,
+          taskType: "Chat",
+          quality: "Balanced",
+          cacheableShare: 0.8,
+          batchableShare: 0,
+          inferred: [],
+        },
+      ],
+      assumptions: [],
+    });
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) {
+      expect(parsed.lines[0].provider).toBe("openai");
+      expect(parsed.lines[0].modelId).toBe("gpt-6.2-sol");
+      expect(parsed.lines[0].quality).toBe("good-enough");
+    }
+  });
+});

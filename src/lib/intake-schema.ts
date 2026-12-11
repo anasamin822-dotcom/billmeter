@@ -3,19 +3,42 @@ import { MODEL_BY_ID } from "./catalog";
 import { PROVIDERS, QUALITY_REQUIREMENTS, TASK_TYPES } from "./types";
 import type { WorkloadLine } from "./types";
 
+/** Models capitalise provider and model names even when the schema says not to. */
+const normalised = <T extends z.ZodTypeAny>(inner: T) =>
+  z.preprocess((value) => (typeof value === "string" ? value.trim().toLowerCase() : value), inner);
+
+const QUALITY_SYNONYMS: Record<string, string> = {
+  balanced: "good-enough",
+  medium: "good-enough",
+  mid: "good-enough",
+  standard: "good-enough",
+  best: "frontier",
+  "best-quality": "frontier",
+  highest: "frontier",
+  cheap: "cheapest",
+  low: "cheapest",
+  basic: "cheapest",
+};
+
+const normalisedQuality = z.preprocess((value) => {
+  if (typeof value !== "string") return value;
+  const clean = value.trim().toLowerCase();
+  return QUALITY_SYNONYMS[clean] ?? clean;
+}, z.enum(QUALITY_REQUIREMENTS));
+
 /**
  * The contract we hold the model to. Every field is required so a half-filled
  * line fails here instead of producing a wrong bill later.
  */
 export const intakeLineSchema = z.object({
   label: z.string().trim().min(1).max(60),
-  provider: z.enum(PROVIDERS),
-  modelId: z.string().min(1),
+  provider: normalised(z.enum(PROVIDERS)),
+  modelId: normalised(z.string().min(1)),
   requestsPerMonth: z.number().int().min(0).max(50_000_000),
   avgInputTokens: z.number().int().min(1).max(1_000_000),
   avgOutputTokens: z.number().int().min(1).max(100_000),
-  taskType: z.enum(TASK_TYPES),
-  quality: z.enum(QUALITY_REQUIREMENTS),
+  taskType: normalised(z.enum(TASK_TYPES)),
+  quality: normalisedQuality,
   cacheableShare: z.number().min(0).max(1),
   batchableShare: z.number().min(0).max(1),
   inferred: z.array(z.string().max(40)).max(12).default([]),
