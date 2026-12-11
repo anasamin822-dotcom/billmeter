@@ -8,6 +8,17 @@ import { RESPONSE_SCHEMA, SYSTEM_PROMPT } from "./intake-prompt";
 const MODELS = ["gemini-3-flash-preview", "gemini-flash-lite-latest"];
 const TIMEOUT_MS = 16_000;
 
+/**
+ * Models sometimes wrap JSON in fences or add a sentence before it even with
+ * responseMimeType set. Keep the first object in the reply and drop the rest.
+ */
+export function cleanJson(text: string): string {
+  const trimmed = text.trim().replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
+  const start = trimmed.indexOf("{");
+  const end = trimmed.lastIndexOf("}");
+  return start === -1 || end <= start ? trimmed : trimmed.slice(start, end + 1);
+}
+
 export function isIntakeConfigured(): boolean {
   return Boolean(process.env.GEMINI_API_KEY);
 }
@@ -45,7 +56,7 @@ export async function callIntakeModel(description: string): Promise<ProviderResu
         contents: [{ role: "user", parts: [{ text: description }] }],
         generationConfig: {
           temperature: 0.1,
-          maxOutputTokens: 900,
+          maxOutputTokens: 2048,
           responseMimeType: "application/json",
           responseSchema: RESPONSE_SCHEMA,
         },
@@ -68,7 +79,7 @@ export async function callIntakeModel(description: string): Promise<ProviderResu
     const text = payload.candidates?.[0]?.content?.parts?.map((part) => part.text ?? "").join("") ?? "";
 
     try {
-      return { ok: true, raw: JSON.parse(text), latencyMs: Date.now() - started };
+      return { ok: true, raw: JSON.parse(cleanJson(text)), latencyMs: Date.now() - started };
     } catch {
       return {
         ok: false,
