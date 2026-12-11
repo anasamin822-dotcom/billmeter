@@ -193,8 +193,8 @@ export function evaluateLine(line: WorkloadLine): LineResult {
       monthlySavings: afterBatch - afterRouting,
       shareOfSavings: 0,
       explanation:
-        easy === null
-          ? "No smaller model is safe to route to for this task."
+        easy === null || easy.id === recommendedModel.id
+          ? "Nothing cheaper clears the quality bar for this traffic, so no request moves."
           : `${Math.round(share * 100)}% of requests go to ${easy.name}, the rest stay on ${recommendedModel.name}.`,
     },
   ];

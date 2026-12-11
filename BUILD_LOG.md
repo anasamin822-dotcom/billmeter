@@ -100,4 +100,9 @@ not elapsed days.
   button that names the workload and the field. Five tests cover the check.
   Lesson worth keeping: click the thing on the deployed site before believing a
   green test run.
+- Second copy bug the same click-through found: the routing lever read "35% of
+  requests go to Mistral Large 4, the rest stay on Mistral Large 4" whenever the
+  downgrade had already landed on the cheapest model. It now says nothing
+  cheaper clears the bar and no request moves, and a test keeps the two names
+  from being the same model again.
 

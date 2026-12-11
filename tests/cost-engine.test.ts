@@ -8,6 +8,7 @@ import {
   METERLINE_DISCOUNT,
 } from "../src/lib/cost-engine";
 import { getModel } from "../src/lib/catalog";
+import { emptyLine } from "../src/lib/intake-schema";
 import type { WorkloadLine } from "../src/lib/types";
 
 function line(overrides: Partial<WorkloadLine> = {}): WorkloadLine {
@@ -169,5 +170,31 @@ describe("workload totals", () => {
     const leverSum = report.totals.levers.reduce((acc, l) => acc + l.monthlySavings, 0);
     expect(leverSum).toBeCloseTo(report.totals.monthlySavings, 6);
     expect(report.totals.annualSavings).toBeCloseTo(report.totals.monthlySavings * 12, 6);
+  });
+});
+
+describe("routing explanation", () => {
+  it("never names the same model as both the destination and the fallback", () => {
+    const report = evaluateWorkload([
+      {
+        ...emptyLine("line-1"),
+        label: "Support bot",
+        provider: "openai",
+        modelId: "gpt-6.2-astra",
+        requestsPerMonth: 40_000,
+        avgInputTokens: 2_600,
+        avgOutputTokens: 380,
+        taskType: "chat",
+        quality: "good-enough",
+        cacheableShare: 0.65,
+        batchableShare: 0,
+      },
+    ]);
+    const routing = report.lines[0].levers.find((lever) => lever.lever === "routing");
+    expect(routing).toBeDefined();
+    const text = routing!.explanation;
+    const destination = text.match(/requests go to ([^,]+), the rest stay on ([^.]+)\./);
+    if (destination) expect(destination[1]).not.toEqual(destination[2]);
+    if (routing!.monthlySavings === 0) expect(text).toContain("no request moves");
   });
 });
