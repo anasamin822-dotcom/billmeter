@@ -1,6 +1,7 @@
 "use client";
 
 import { PROVIDER_LABELS, TASK_LABELS } from "@/lib/catalog";
+import { LeadForm } from "./lead-form";
 import { money, percent } from "@/lib/format";
 import type { LeverBreakdown, LineResult, ReportResult } from "@/lib/types";
 
@@ -219,6 +220,8 @@ export function Results({ report }: { report: ReportResult }) {
           <LineCard key={result.line.id} result={result} />
         ))}
       </div>
+
+      <LeadForm monthlySpend={totals.currentMonthlyCost} monthlySaving={totals.monthlySavings} workloads={report.lines.length} />
 
       <p className="hint mt-6">
         Prices are list prices read from each provider on 11 December 2026 and stored in the repo. Batch pricing is

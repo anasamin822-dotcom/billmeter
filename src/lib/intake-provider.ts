@@ -24,7 +24,7 @@ export function isIntakeConfigured(): boolean {
 }
 
 export type ProviderResult =
-  | { ok: true; raw: unknown; latencyMs: number }
+  | { ok: true; raw: unknown; latencyMs: number; inputTokens: number; outputTokens: number }
   | { ok: false; code: "not-configured" | "timeout" | "upstream" | "bad-json"; message: string };
 
 /**
@@ -75,7 +75,10 @@ export async function callIntakeModel(description: string): Promise<ProviderResu
 
     const payload = (await response.json()) as {
       candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[];
+      usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number };
     };
+    const inputTokens = payload.usageMetadata?.promptTokenCount ?? 0;
+    const outputTokens = payload.usageMetadata?.candidatesTokenCount ?? 0;
     const parts = payload.candidates?.[0]?.content?.parts ?? [];
     const text = parts
       .filter((part) => !part.thought)
@@ -83,7 +86,7 @@ export async function callIntakeModel(description: string): Promise<ProviderResu
       .join("");
 
     try {
-      return { ok: true, raw: JSON.parse(cleanJson(text)), latencyMs: Date.now() - started };
+      return { ok: true, raw: JSON.parse(cleanJson(text)), latencyMs: Date.now() - started, inputTokens, outputTokens };
     } catch {
       return {
         ok: false,

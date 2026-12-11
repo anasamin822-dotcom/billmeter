@@ -3,6 +3,7 @@ import { parseIntake } from "@/lib/intake-schema";
 import { MAX_INTAKE_CHARS } from "@/lib/intake-prompt";
 import { callIntakeModel, isIntakeConfigured } from "@/lib/intake-provider";
 import { clientKey, takeToken } from "@/lib/rate-limit";
+import { canSpend, charge, estimateUsd } from "@/lib/budget";
 
 export async function GET() {
   return NextResponse.json({ configured: isIntakeConfigured() });
@@ -47,7 +48,23 @@ export async function POST(request: Request) {
     );
   }
 
+  // Worst case read: the full description in, the biggest allowed answer out.
+  const ceiling = estimateUsd(MAX_INTAKE_CHARS, 8_000);
+  if (!(await canSpend(ceiling))) {
+    return NextResponse.json(
+      {
+        ok: false,
+        code: "budget",
+        message: "The reader has hit its daily spending cap. Fill the fields in by hand and everything still works.",
+      },
+      { status: 429 },
+    );
+  }
+
   const result = await callIntakeModel(description);
+  if (result.ok) {
+    await charge(estimateUsd(result.inputTokens, result.outputTokens));
+  }
   if (!result.ok) {
     return NextResponse.json({ ok: false, code: result.code, message: result.message });
   }

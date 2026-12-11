@@ -48,3 +48,25 @@ not elapsed days.
   two workloads parsed from one sentence, three assumptions listed, 17 seconds.
 - Hours lost: 45 minutes fighting the Vercel dashboard to trigger a redeploy;
   a push did it in the end.
+
+## Dec 11, 2026 - Day 3 (2h)
+
+- Lead capture. A lead is an email address plus the four numbers that were on
+  screen, nothing else: no IP, no user agent, no free-text field that could
+  collect something nobody agreed to give.
+- Backend behind one small PostgREST client, because Supabase is the free tier
+  already in the account and it speaks plain HTTPS. With no database attached the
+  store falls back to process memory and the API says so out loud, so a preview
+  deploy never claims an email was kept when it was not.
+- Rate limits per IP on both endpoints (6 reads a minute, 5 lead sends an hour),
+  a honeypot field that gets a quiet success instead of an error, and a 1200
+  character ceiling on the reader.
+- Hard daily model budget: five dollars, counted from the tokens the model
+  actually reports, with fifty cents of headroom because read-then-write is not
+  atomic. When the cap is hit the reader switches off and the manual form stays.
+- Transactional email through Resend's free tier behind one function; with no key
+  the send is skipped and the response says `mailed: false` rather than pretending.
+- 38 tests. New ones cover the email validation, the honeypot, the memory store
+  admitting it is not durable, and the budget refusing a read at the cap.
+- Still open: the three real customer conversations (Anas is supplying them) and
+  the Supabase project itself, which needs his account before leads are durable.
