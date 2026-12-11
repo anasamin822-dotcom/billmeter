@@ -84,3 +84,11 @@ not elapsed days.
   for the owner's address, and a stranger's address gets `mailed: false` plus
   the message saying the mail is switched off. Verifying a domain is a DNS
   record away and is the first thing to do if this ships.
+- Copy audit after Anas read the live page. Two claims were not true and are
+  gone. The form used to say everything stays in the browser; the plain-English
+  box does go to our server and to Gemini, so the box now says exactly that, and
+  the line under the form says the typed numbers are the part that never leaves.
+  The lead form also said "one email with this audit" flatly, which the test
+  sender cannot promise, so it now says the mail only reaches the account
+  owner's address on this build and the numbers are saved either way.
+

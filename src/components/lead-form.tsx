@@ -55,6 +55,10 @@ export function LeadForm({ monthlySpend, monthlySaving, workloads }: Props) {
         One email with this audit. No sequence, no newsletter, and a person reads the replies. We keep the address and
         the four numbers on this page, nothing else.
       </p>
+      <p className="hint mt-1">
+        Straight answer on this build: mail goes out through Resend&apos;s test sender, which only delivers to the
+        account owner&apos;s address. To any other address the numbers are saved and the mail does not arrive.
+      </p>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-[1.2fr_1fr_auto] sm:items-end">
         <label className="grid gap-1 text-sm">

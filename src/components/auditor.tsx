@@ -142,8 +142,9 @@ export function Auditor() {
           </button>
         </div>
         <p className="hint">
-          Everything stays in your browser until you ask us to save it. No account, no card, no sales call unless
-          you book one.
+          The numbers you type here are calculated in your browser. The plain-English box above is the only thing
+          that goes to a server, and only so a model can read it. Nothing is saved until you ask us to save it, and
+          there is no account and no card.
         </p>
       </form>
 

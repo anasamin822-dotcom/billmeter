@@ -98,6 +98,11 @@ export function IntakeBox({ onParsed }: Props) {
         className="mt-3 w-full rounded-xl border border-[var(--line)] bg-[#0c0e12] p-3 text-sm text-[var(--paper)]"
       />
 
+      <p className="hint mt-2">
+        This description goes to our server and to Google&apos;s Gemini model, only to pull the numbers out of it. The
+        fields below are worked out in your browser and nothing is sent anywhere until you ask us to save it.
+      </p>
+
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <button
           type="submit"
