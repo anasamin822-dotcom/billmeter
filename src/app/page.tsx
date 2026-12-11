@@ -1,69 +1,99 @@
-import Image from "next/image";
+import { Auditor } from "@/components/auditor";
+import { MODELS, PRICES_CHECKED_ON, PROVIDER_LABELS } from "@/lib/catalog";
+import { PROVIDERS } from "@/lib/types";
 
 export default function Home() {
+  const providerCount = PROVIDERS.length;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <header className="wrap flex items-center justify-between py-6">
+        <div className="flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--accent)] shadow-[0_0_18px_rgba(255,201,0,0.7)]"
+          />
+          <span className="text-sm font-semibold tracking-tight">BillMeter</span>
+          <span className="badge ml-2 hidden sm:inline-flex">by Meterline</span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+        <a className="text-sm text-[var(--muted)] hover:text-[var(--paper)]" href="#method">
+          How the math works
+        </a>
+      </header>
+
+      <section className="wrap pb-4 pt-10 md:pt-16">
+        <p className="eyebrow rise">Free · no login · about 30 seconds</p>
+        <h1 className="display rise rise-1 mt-4">
+          Find the cheaper version of <em>your LLM bill.</em>
+        </h1>
+        <p className="lede rise rise-2 mt-5">
+          Most teams pick a model at launch and never look again. Put your workload in below and see what it costs
+          today, which cheaper model would do the same job, and what caching and batch pricing are already worth
+          to you.
+        </p>
+        <div className="rise rise-3 mt-7 flex flex-wrap items-center gap-3">
+          <a className="btn btn-primary" href="#audit">
+            Audit my workload
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+          <a className="btn btn-ghost" href="#method">
+            See the pricing behind it
           </a>
         </div>
-      </main>
-    </div>
+        <p className="hint rise rise-4 mt-5">
+          {MODELS.length} models across {providerCount} providers · prices read from official pages on{" "}
+          {PRICES_CHECKED_ON}
+        </p>
+      </section>
+
+      <section className="wrap mt-10 md:mt-14" aria-label="Workload audit">
+        <Auditor />
+      </section>
+
+      <section id="method" className="wrap mt-20 border-t border-[var(--line)] pt-12">
+        <h2 className="text-2xl font-semibold md:text-3xl">How the math works</h2>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          <div className="card p-6">
+            <p className="eyebrow">1 · Price what you run</p>
+            <p className="mt-2 text-sm text-[#d5d7de]">
+              Each line is priced from the provider&apos;s own per-token rates, checked on {PRICES_CHECKED_ON} and
+              committed in the repo. No markup, no averages.
+            </p>
+          </div>
+          <div className="card p-6">
+            <p className="eyebrow">2 · Apply the levers in order</p>
+            <p className="mt-2 text-sm text-[#d5d7de]">
+              Model, then caching, then batch, then routing. Each one is priced on what the previous one left, so
+              the savings add up to the headline instead of being counted twice.
+            </p>
+          </div>
+          <div className="card p-6">
+            <p className="eyebrow">3 · Say no when there is nothing there</p>
+            <p className="mt-2 text-sm text-[#d5d7de]">
+              If you are already on the cheapest model that clears your quality bar, the report says so. A tool
+              that always finds savings is a tool nobody trusts.
+            </p>
+          </div>
+        </div>
+
+        <div className="card mt-6 p-6">
+          <h3 className="text-lg font-semibold">Providers covered</h3>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2 md:grid-cols-3">
+            {PROVIDERS.map((provider) => (
+              <li key={provider} className="flex items-baseline justify-between gap-3 text-sm">
+                <span>{PROVIDER_LABELS[provider]}</span>
+                <span className="hint">{MODELS.filter((m) => m.provider === provider).length} models</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <footer className="wrap mt-20 border-t border-[var(--line)] py-10 text-sm text-[var(--muted)]">
+        <p>
+          BillMeter is a free tool built for Meterline, a fictional company created for this assignment. Prices
+          were read from each provider&apos;s pricing page on {PRICES_CHECKED_ON}.
+        </p>
+      </footer>
+    </main>
   );
 }
