@@ -56,7 +56,7 @@ export async function callIntakeModel(description: string): Promise<ProviderResu
         contents: [{ role: "user", parts: [{ text: description }] }],
         generationConfig: {
           temperature: 0.1,
-          maxOutputTokens: 2048,
+          maxOutputTokens: 8192,
           responseMimeType: "application/json",
           responseSchema: RESPONSE_SCHEMA,
         },
@@ -74,9 +74,13 @@ export async function callIntakeModel(description: string): Promise<ProviderResu
     }
 
     const payload = (await response.json()) as {
-      candidates?: { content?: { parts?: { text?: string }[] } }[];
+      candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[];
     };
-    const text = payload.candidates?.[0]?.content?.parts?.map((part) => part.text ?? "").join("") ?? "";
+    const parts = payload.candidates?.[0]?.content?.parts ?? [];
+    const text = parts
+      .filter((part) => !part.thought)
+      .map((part) => part.text ?? "")
+      .join("");
 
     try {
       return { ok: true, raw: JSON.parse(cleanJson(text)), latencyMs: Date.now() - started };
