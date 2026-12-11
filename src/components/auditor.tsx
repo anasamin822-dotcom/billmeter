@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { IntakeBox } from "@/components/intake-box";
 import { LineEditor } from "@/components/line-editor";
 import { Results } from "@/components/results";
 import { evaluateWorkload } from "@/lib/cost-engine";
@@ -107,8 +108,16 @@ export function Auditor() {
     nextId.current = EXAMPLE.length + 1;
   }
 
+  function applyParsed(parsed: WorkloadLine[]) {
+    setLines(parsed.map((line, index) => ({ ...line, id: `line-${index + 1}` })));
+    nextId.current = parsed.length + 1;
+    setReport(null);
+  }
+
   return (
-    <div id="audit">
+    <div id="audit" className="grid gap-5">
+      <IntakeBox onParsed={applyParsed} />
+
       <form onSubmit={runAudit} className="grid gap-5">
         {lines.map((line, index) => (
           <LineEditor

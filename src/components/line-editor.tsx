@@ -24,7 +24,16 @@ export function LineEditor({ line, index, onChange, onRemove, canRemove }: Props
   const models = modelsForProvider(line.provider);
 
   function patch(update: Partial<WorkloadLine>) {
-    onChange({ ...line, ...update, inferred: undefined });
+    const edited = Object.keys(update);
+    onChange({
+      ...line,
+      ...update,
+      inferred: line.inferred?.filter((field) => !edited.includes(field)),
+    });
+  }
+
+  function guessed(field: string) {
+    return line.inferred?.includes(field) ? <span className="badge ml-2">guessed</span> : null;
   }
 
   function changeProvider(provider: Provider) {
@@ -70,7 +79,7 @@ export function LineEditor({ line, index, onChange, onRemove, canRemove }: Props
         </label>
 
         <label className="field" htmlFor={`${id}-model`}>
-          <span>Model you use today</span>
+          <span>Model you use today{guessed("modelId")}</span>
           <select id={`${id}-model`} value={line.modelId} onChange={(e) => patch({ modelId: e.target.value })}>
             {models.map((m) => (
               <option key={m.id} value={m.id}>
@@ -81,7 +90,7 @@ export function LineEditor({ line, index, onChange, onRemove, canRemove }: Props
         </label>
 
         <label className="field" htmlFor={`${id}-requests`}>
-          <span>Requests per month</span>
+          <span>Requests per month{guessed("requestsPerMonth")}</span>
           <input
             id={`${id}-requests`}
             type="number"
@@ -94,7 +103,7 @@ export function LineEditor({ line, index, onChange, onRemove, canRemove }: Props
         </label>
 
         <label className="field" htmlFor={`${id}-task`}>
-          <span>Task type</span>
+          <span>Task type{guessed("taskType")}</span>
           <select
             id={`${id}-task`}
             value={line.taskType}
@@ -109,7 +118,7 @@ export function LineEditor({ line, index, onChange, onRemove, canRemove }: Props
         </label>
 
         <label className="field" htmlFor={`${id}-input`}>
-          <span>Average input tokens per request</span>
+          <span>Average input tokens per request{guessed("avgInputTokens")}</span>
           <input
             id={`${id}-input`}
             type="number"
@@ -122,7 +131,7 @@ export function LineEditor({ line, index, onChange, onRemove, canRemove }: Props
         </label>
 
         <label className="field" htmlFor={`${id}-output`}>
-          <span>Average output tokens per request</span>
+          <span>Average output tokens per request{guessed("avgOutputTokens")}</span>
           <input
             id={`${id}-output`}
             type="number"
@@ -135,7 +144,7 @@ export function LineEditor({ line, index, onChange, onRemove, canRemove }: Props
         </label>
 
         <label className="field" htmlFor={`${id}-quality`}>
-          <span>How good does the answer have to be?</span>
+          <span>How good does the answer have to be?{guessed("quality")}</span>
           <select
             id={`${id}-quality`}
             value={line.quality}
@@ -151,7 +160,7 @@ export function LineEditor({ line, index, onChange, onRemove, canRemove }: Props
 
         <div className="field">
           <label htmlFor={`${id}-cache`}>
-            <span>Share of input that repeats every request</span>
+            <span>Share of input that repeats every request{guessed("cacheableShare")}</span>
           </label>
           <input
             id={`${id}-cache`}
@@ -170,7 +179,7 @@ export function LineEditor({ line, index, onChange, onRemove, canRemove }: Props
 
         <div className="field">
           <label htmlFor={`${id}-batch`}>
-            <span>Share of requests that can wait up to 24 hours</span>
+            <span>Share of requests that can wait up to 24 hours{guessed("batchableShare")}</span>
           </label>
           <input
             id={`${id}-batch`}
