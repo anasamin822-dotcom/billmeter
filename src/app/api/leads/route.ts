@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     message: saved.durable
       ? mail.sent
         ? "Saved, and the numbers are in your inbox."
-        : "Saved. The confirmation mail is switched off in this build, so keep this tab."
+        : "Saved. This build could not send the confirmation mail, so keep this tab."
       : "Kept for this session only. The database is not attached to this build.",
   });
 }
