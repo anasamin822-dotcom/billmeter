@@ -2,7 +2,7 @@ import { RESPONSE_SCHEMA, SYSTEM_PROMPT } from "./intake-prompt";
 
 const MODEL = "gemini-4-hydrogen";
 const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
-const TIMEOUT_MS = 12_000;
+const TIMEOUT_MS = 22_000;
 
 export function isIntakeConfigured(): boolean {
   return Boolean(process.env.GEMINI_API_KEY);
