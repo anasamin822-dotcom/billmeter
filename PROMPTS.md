@@ -1,8 +1,9 @@
 # Prompts
 
 The plain-English intake is the only place this app uses a language model. The
-prompt lives in `src/lib/intake-prompt.ts` and is sent to Gemini 4 Hydrogen on
-the free tier from `src/lib/intake-provider.ts`. Nothing here touches the money
+prompt lives in `src/lib/intake-prompt.ts` and is sent to Gemini on the free tier
+from `src/lib/intake-provider.ts`: `gemini-3-flash-preview` first, with
+`gemini-flash-lite-latest` as the fallback when the first one is busy or slow. Nothing here touches the money
 math: the model fills a form, the cost engine in `src/lib/cost-engine.ts` prices it.
 
 ## System prompt
@@ -71,6 +72,11 @@ again in code by `parseIntake()` in `src/lib/intake-schema.ts` with Zod.
 - **Assumptions are capped at four.** Long assumption lists read as hedging and get
   skipped. Four is enough to name the biggest guesses.
 - **Temperature 0.1.** Token estimates should be boring and repeatable.
+- **A fallback model, not a retry loop.** Gemini 4 Hydrogen answered with 503 during
+  peak hours and took 12 seconds when it did answer, so the reader moved to
+  `gemini-3-flash-preview` (about 4 seconds) with `gemini-flash-lite-latest` behind it
+  (about 2 seconds). One fallback, no retries: a slow reader is worse than the manual
+  form.
 - **Max output 900 tokens.** Six lines of JSON fits comfortably; anything longer is
   the model rambling, and the cap bounds the cost per call.
 

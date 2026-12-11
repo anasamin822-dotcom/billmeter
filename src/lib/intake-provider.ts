@@ -1,8 +1,12 @@
 import { RESPONSE_SCHEMA, SYSTEM_PROMPT } from "./intake-prompt";
 
-const MODEL = "gemini-4-hydrogen";
-const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
-const TIMEOUT_MS = 22_000;
+/**
+ * Free-tier reality: the big model gets busy and answers with 503, and one
+ * slow call should not cost the user the feature. So: a fast model first,
+ * a smaller one as the fallback, both on the free tier.
+ */
+const MODELS = ["gemini-3-flash-preview", "gemini-flash-lite-latest"];
+const TIMEOUT_MS = 16_000;
 
 export function isIntakeConfigured(): boolean {
   return Boolean(process.env.GEMINI_API_KEY);
@@ -27,8 +31,9 @@ export async function callIntakeModel(description: string): Promise<ProviderResu
   }
 
   const started = Date.now();
+  for (const model of MODELS) {
   try {
-    const response = await fetch(ENDPOINT, {
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -48,6 +53,8 @@ export async function callIntakeModel(description: string): Promise<ProviderResu
     });
 
     if (!response.ok) {
+      const retryable = response.status === 429 || response.status >= 500;
+      if (retryable && model !== MODELS[MODELS.length - 1]) continue;
       return {
         ok: false,
         code: "upstream",
@@ -71,6 +78,7 @@ export async function callIntakeModel(description: string): Promise<ProviderResu
     }
   } catch (error) {
     const timedOut = error instanceof Error && error.name === "TimeoutError";
+    if (timedOut && model !== MODELS[MODELS.length - 1]) continue;
     return {
       ok: false,
       code: timedOut ? "timeout" : "upstream",
@@ -79,4 +87,10 @@ export async function callIntakeModel(description: string): Promise<ProviderResu
         : "We could not reach the reader. The manual form still works.",
     };
   }
+  }
+  return {
+    ok: false,
+    code: "upstream",
+    message: "We could not reach the reader. The manual form still works.",
+  };
 }
