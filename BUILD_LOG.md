@@ -91,4 +91,13 @@ not elapsed days.
   The lead form also said "one email with this audit" flatly, which the test
   sender cannot promise, so it now says the mail only reaches the account
   owner's address on this build and the numbers are saved either way.
+- Found a bug while checking that copy on the live site, and it was a bad one:
+  the audit never ran. The token fields used `step={100}` and `step={50}` with
+  `min={1}`, so 2600 input tokens and 380 output tokens are a step mismatch and
+  the browser refused to submit the form. Nothing visible happened on click.
+  The example data itself was blocked. Fixed by letting the browser accept any
+  number and checking the values ourselves, with a plain sentence next to the
+  button that names the workload and the field. Five tests cover the check.
+  Lesson worth keeping: click the thing on the deployed site before believing a
+  green test run.
 

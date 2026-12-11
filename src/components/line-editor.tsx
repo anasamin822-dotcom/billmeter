@@ -95,7 +95,7 @@ export function LineEditor({ line, index, onChange, onRemove, canRemove }: Props
             id={`${id}-requests`}
             type="number"
             min={0}
-            step={100}
+            step="any"
             inputMode="numeric"
             value={line.requestsPerMonth}
             onChange={(e) => patch({ requestsPerMonth: Math.max(0, Number(e.target.value) || 0) })}
@@ -123,7 +123,7 @@ export function LineEditor({ line, index, onChange, onRemove, canRemove }: Props
             id={`${id}-input`}
             type="number"
             min={1}
-            step={100}
+            step="any"
             inputMode="numeric"
             value={line.avgInputTokens}
             onChange={(e) => patch({ avgInputTokens: Math.max(1, Number(e.target.value) || 1) })}
@@ -136,7 +136,7 @@ export function LineEditor({ line, index, onChange, onRemove, canRemove }: Props
             id={`${id}-output`}
             type="number"
             min={1}
-            step={50}
+            step="any"
             inputMode="numeric"
             value={line.avgOutputTokens}
             onChange={(e) => patch({ avgOutputTokens: Math.max(1, Number(e.target.value) || 1) })}

@@ -5,6 +5,7 @@ import { IntakeBox } from "@/components/intake-box";
 import { LineEditor } from "@/components/line-editor";
 import { Results } from "@/components/results";
 import { evaluateWorkload } from "@/lib/cost-engine";
+import { workloadProblems } from "@/lib/workload-check";
 import { emptyLine } from "@/lib/intake-schema";
 import type { ReportResult, WorkloadLine } from "@/lib/types";
 
@@ -42,6 +43,7 @@ const EXAMPLE: WorkloadLine[] = [
 export function Auditor() {
   const [lines, setLines] = useState<WorkloadLine[]>([emptyLine("line-1")]);
   const [report, setReport] = useState<ReportResult | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const resultsRef = useRef<HTMLDivElement>(null);
   const nextId = useRef(2);
@@ -90,6 +92,12 @@ export function Auditor() {
 
   function runAudit(event: React.FormEvent) {
     event.preventDefault();
+    const problems = workloadProblems(lines);
+    if (problems.length > 0) {
+      setProblem(problems.slice(0, 3).join(" "));
+      return;
+    }
+    setProblem(null);
     const clean = lines.map((line) => ({
       ...line,
       requestsPerMonth: Math.max(0, Math.round(line.requestsPerMonth)),
@@ -118,7 +126,7 @@ export function Auditor() {
     <div id="audit" className="grid gap-5">
       <IntakeBox onParsed={applyParsed} />
 
-      <form onSubmit={runAudit} className="grid gap-5">
+      <form onSubmit={runAudit} noValidate className="grid gap-5">
         {lines.map((line, index) => (
           <LineEditor
             key={line.id}
@@ -141,6 +149,7 @@ export function Auditor() {
             Run the audit
           </button>
         </div>
+        {problem ? <p className="text-sm text-[#e8c46a]">{problem}</p> : null}
         <p className="hint">
           The numbers you type here are calculated in your browser. The plain-English box above is the only thing
           that goes to a server, and only so a model can read it. Nothing is saved until you ask us to save it, and
