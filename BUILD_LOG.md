@@ -68,5 +68,10 @@ not elapsed days.
   the send is skipped and the response says `mailed: false` rather than pretending.
 - 38 tests. New ones cover the email validation, the honeypot, the memory store
   admitting it is not durable, and the budget refusing a read at the cap.
-- Still open: the three real customer conversations (Anas is supplying them) and
-  the Supabase project itself, which needs his account before leads are durable.
+- Supabase project live for BillMeter only (RevenueLens and InvoiceLens untouched):
+  `leads` takes inserts from a key that can only write, and reading leads back
+  needs a role this app never holds. The daily spend counter is a database
+  function, so it adds in one statement and two requests cannot overwrite each
+  other. Function refuses any amount over fifty cents, so a stranger with the
+  public key cannot move the counter in one jump.
+- Still open: the three real customer conversations (Anas is supplying them).
