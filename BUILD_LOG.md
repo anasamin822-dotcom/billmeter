@@ -75,3 +75,12 @@ not elapsed days.
   other. Function refuses any amount over fifty cents, so a stranger with the
   public key cannot move the counter in one jump.
 - Still open: the three real customer conversations (Anas is supplying them).
+- Resend account is live on the free tier, no card. The key is a Vercel
+  environment variable in all three environments and in the gitignored
+  `.env.local`, nowhere else.
+- One honest limit worth writing down: without a verified domain, Resend's
+  sandbox sender (`onboarding@resend.dev`) only delivers to the address that
+  owns the Resend account. So the confirmation mail proves end to end today
+  for the owner's address, and a stranger's address gets `mailed: false` plus
+  the message saying the mail is switched off. Verifying a domain is a DNS
+  record away and is the first thing to do if this ships.
