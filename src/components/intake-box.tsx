@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { MAX_INTAKE_CHARS } from "@/lib/intake-prompt";
 import type { WorkloadLine } from "@/lib/types";
 
@@ -21,6 +21,22 @@ export function IntakeBox({ onParsed }: Props) {
   const id = useId();
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [readerOff, setReaderOff] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/intake")
+      .then((response) => response.json())
+      .then((payload: { configured?: boolean }) => {
+        if (alive && payload.configured === false) setReaderOff(true);
+      })
+      .catch(() => {
+        // The manual form below is the whole product, so a failed probe changes nothing.
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   async function read(event: React.FormEvent) {
     event.preventDefault();
@@ -66,8 +82,9 @@ export function IntakeBox({ onParsed }: Props) {
         </span>
       </div>
       <p className="hint mt-1">
-        One or two sentences is enough. We fill the fields below, mark everything we guessed, and you can correct it
-        before any number is calculated.
+        {readerOff
+          ? "The reader is switched off in this build. Fill the fields below by hand; every number still works the same way."
+          : "One or two sentences is enough. We fill the fields below, mark everything we guessed, and you can correct it before any number is calculated."}
       </p>
 
       <textarea
@@ -76,6 +93,7 @@ export function IntakeBox({ onParsed }: Props) {
         maxLength={MAX_INTAKE_CHARS}
         rows={3}
         onChange={(e) => setDescription(e.target.value)}
+        disabled={readerOff}
         placeholder={EXAMPLE}
         className="mt-3 w-full rounded-xl border border-[var(--line)] bg-[#0c0e12] p-3 text-sm text-[var(--paper)]"
       />
@@ -84,13 +102,14 @@ export function IntakeBox({ onParsed }: Props) {
         <button
           type="submit"
           className="btn btn-ghost"
-          disabled={status.kind === "reading" || description.trim().length < 12}
+          disabled={readerOff || status.kind === "reading" || description.trim().length < 12}
         >
           {status.kind === "reading" ? "Reading your description…" : "Read this for me"}
         </button>
         <button
           type="button"
           className="text-sm text-[var(--muted)] underline-offset-4 hover:underline"
+          disabled={readerOff}
           onClick={() => setDescription(EXAMPLE)}
         >
           Use the example
