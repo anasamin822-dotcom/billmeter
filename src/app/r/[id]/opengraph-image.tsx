@@ -57,8 +57,9 @@ export default async function OpengraphImage({ params }: { params: Promise<{ id:
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#8C8F96" }}>
-          <div>
-            {workloads} workload{workloads > 1 ? "s" : ""} · 17 models · 6 providers
+          <div style={{ display: "flex", gap: 6 }}>
+            <span>{workloads}</span>
+            <span>workload{workloads > 1 ? "s" : ""} · 17 models · 6 providers</span>
           </div>
           <div>List prices, no markup</div>
         </div>

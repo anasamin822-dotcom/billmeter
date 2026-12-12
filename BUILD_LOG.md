@@ -130,4 +130,8 @@ not elapsed days.
 - Two Next 16 details cost time: `export const dynamic` is refused once
   `cacheComponents` is on, and a route that blocks on a database call needs
   `export const instant = false` or it fails the prerender.
+- The social card came back 500 on the first deploy: Satori wants an explicit
+  `display: flex` on any element with more than one child, and the footer line
+  ("2 workloads · 17 models · 6 providers") was plain text nodes. Caught it by
+  curling the image route, not by looking at the page, which was fine.
 
