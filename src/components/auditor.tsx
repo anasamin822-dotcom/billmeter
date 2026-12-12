@@ -151,9 +151,9 @@ export function Auditor() {
         </div>
         {problem ? <p className="text-sm text-[#e8c46a]">{problem}</p> : null}
         <p className="hint">
-          The numbers you type here are calculated in your browser. The plain-English box above is the only thing
-          that goes to a server, and only so a model can read it. Nothing is saved until you ask us to save it, and
-          there is no account and no card.
+          The numbers you type here are calculated in your browser and are not sent anywhere until you ask us to save
+          them. The plain-English box above is the one exception: that sentence goes to our server and to Google&apos;s
+          Gemini model, only so a model can read it, and it is not kept. There is no account and no card.
         </p>
       </form>
 
