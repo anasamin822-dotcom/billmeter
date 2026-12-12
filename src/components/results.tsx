@@ -235,6 +235,9 @@ export function Results({ report, shared = false }: { report: ReportResult; shar
           monthlySpend={totals.currentMonthlyCost}
           monthlySaving={totals.monthlySavings}
           workloads={report.lines.length}
+          lines={report.lines.map((result) => result.line)}
+          anchorId="price-alerts"
+          heading={smallWin ? "Tell me when prices drop for my stack" : "Want these numbers in your inbox?"}
         />
       )}
 

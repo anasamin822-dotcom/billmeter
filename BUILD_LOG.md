@@ -134,4 +134,17 @@ not elapsed days.
   `display: flex` on any element with more than one child, and the footer line
   ("2 workloads · 17 models · 6 providers") was plain text nodes. Caught it by
   curling the image route, not by looking at the page, which was fine.
+- Brief re-read against the live site turned up three gaps, fixed the same day.
+  The lead form was missing the role and the monthly spend band the brief asks
+  for (both optional, both stored as their own columns). The "tell me when
+  prices drop" button pointed at an anchor that did not exist; the form now
+  carries that id and, when the saving is under $50, that heading. And the
+  confirmation mail now carries a link to a saved report instead of only the
+  numbers, which is what the brief asks for.
+- Wrote TESTS.md the same day rather than leaving it for later, since the brief
+  treats a missing required file as a rejection.
+- DeepSeek publishes two models today (deepseek-flash and deepseek-v4-pro) and
+  nothing else, so it has a flagship and a mid-tier and no third row. Inventing
+  a third price to fill a slot would break the rule that every price traces to
+  an official page; MODEL_TIERS.md says so in as many words.
 

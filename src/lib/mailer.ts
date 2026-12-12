@@ -12,7 +12,7 @@ export function mailIsConfigured(): boolean {
   return Boolean(process.env.RESEND_API_KEY && process.env.LEAD_MAIL_FROM);
 }
 
-export async function sendLeadEmail(lead: LeadPayload): Promise<MailResult> {
+export async function sendLeadEmail(lead: LeadPayload, reportUrl?: string | null): Promise<MailResult> {
   if (!mailIsConfigured()) return { sent: false, driver: "none" };
 
   const lines = [
@@ -21,6 +21,8 @@ export async function sendLeadEmail(lead: LeadPayload): Promise<MailResult> {
     `Spend today: ${money(lead.monthlySpend)} a month`,
     `With the levers applied: ${money(Math.max(lead.monthlySpend - lead.monthlySaving, 0))} a month`,
     `Saving: ${money(lead.monthlySaving)} a month, across ${lead.workloads} workload${lead.workloads > 1 ? "s" : ""}`,
+    "",
+    ...(reportUrl ? ["", `Your report: ${reportUrl}`] : []),
     "",
     "Prices are list prices checked on 11 December 2026. Reply to this mail and a person answers, not a bot.",
   ];

@@ -4,6 +4,8 @@ import type { LeadPayload } from "./lead-schema";
 export interface StoredLead extends Record<string, unknown> {
   email: string;
   name: string | null;
+  role: string | null;
+  spendBand: string | null;
   monthlySpend: number;
   monthlySaving: number;
   workloads: number;
@@ -22,6 +24,8 @@ export async function saveLead(lead: LeadPayload): Promise<{ stored: boolean; du
   const row: StoredLead = {
     email: lead.email,
     name: lead.name ?? null,
+    role: lead.role ?? null,
+    spendBand: lead.spendBand ?? null,
     monthlySpend: lead.monthlySpend,
     monthlySaving: lead.monthlySaving,
     workloads: lead.workloads,
@@ -33,6 +37,8 @@ export async function saveLead(lead: LeadPayload): Promise<{ stored: boolean; du
     const written = await insertRow("leads", {
       email: row.email,
       name: row.name,
+      role: row.role,
+      spend_band: row.spendBand,
       monthly_spend: row.monthlySpend,
       monthly_saving: row.monthlySaving,
       workloads: row.workloads,

@@ -52,3 +52,39 @@ describe("lead storage without a database", () => {
     expect(leadsInMemory()[0]?.email).toBe("dev@company.com");
   });
 });
+
+describe("optional lead fields", () => {
+  it("accepts a role and a spend band", () => {
+    const parsed = parseLead({
+      email: "dev@example.com",
+      monthlySpend: 900,
+      monthlySaving: 120,
+      workloads: 2,
+      role: "Founding engineer",
+      spendBand: "500-2000",
+    });
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(parsed.lead.role).toBe("Founding engineer");
+    expect(parsed.lead.spendBand).toBe("500-2000");
+  });
+
+  it("refuses a spend band that is not one of the four", () => {
+    const parsed = parseLead({
+      email: "dev@example.com",
+      monthlySpend: 900,
+      monthlySaving: 120,
+      workloads: 2,
+      spendBand: "a lot",
+    });
+    expect(parsed.ok).toBe(false);
+  });
+
+  it("still works when neither optional field is sent", () => {
+    const parsed = parseLead({ email: "dev@example.com", monthlySpend: 900, monthlySaving: 120, workloads: 2 });
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(parsed.lead.role).toBeUndefined();
+    expect(parsed.lead.spendBand).toBeUndefined();
+  });
+});

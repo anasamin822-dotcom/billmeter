@@ -1,19 +1,33 @@
 "use client";
 
 import { useId, useState } from "react";
+import { SPEND_BANDS } from "@/lib/lead-schema";
+import type { WorkloadLine } from "@/lib/types";
 
 interface Props {
   monthlySpend: number;
   monthlySaving: number;
   workloads: number;
+  lines?: WorkloadLine[];
+  heading?: string;
+  anchorId?: string;
 }
+
+const BAND_LABELS: Record<(typeof SPEND_BANDS)[number], string> = {
+  "under-500": "Under $500",
+  "500-2000": "$500 to $2,000",
+  "2000-10000": "$2,000 to $10,000",
+  "10000-plus": "Over $10,000",
+};
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "done"; message: string } | { kind: "error"; message: string };
 
-export function LeadForm({ monthlySpend, monthlySaving, workloads }: Props) {
+export function LeadForm({ monthlySpend, monthlySaving, workloads, lines, heading, anchorId }: Props) {
   const id = useId();
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
+  const [role, setRole] = useState("");
+  const [spendBand, setSpendBand] = useState("");
   const [trap, setTrap] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
@@ -29,6 +43,9 @@ export function LeadForm({ monthlySpend, monthlySaving, workloads }: Props) {
         body: JSON.stringify({
           email,
           name: name.trim() || undefined,
+          role: role.trim() || undefined,
+          spendBand: spendBand || undefined,
+          lines: lines?.length ? lines : undefined,
           monthlySpend,
           monthlySaving,
           workloads,
@@ -43,17 +60,19 @@ export function LeadForm({ monthlySpend, monthlySaving, workloads }: Props) {
       setStatus({ kind: "done", message: payload.message ?? "Saved." });
       setEmail("");
       setName("");
+      setRole("");
+      setSpendBand("");
     } catch {
       setStatus({ kind: "error", message: "We could not reach the server. Try again in a moment." });
     }
   }
 
   return (
-    <form onSubmit={submit} className="card mt-8 p-5 md:p-6">
-      <h3 className="text-lg font-semibold">Want these numbers in your inbox?</h3>
+    <form onSubmit={submit} id={anchorId} className="card mt-8 p-5 md:p-6">
+      <h3 className="text-lg font-semibold">{heading ?? "Want these numbers in your inbox?"}</h3>
       <p className="hint mt-1">
-        One email with this audit. No sequence, no newsletter, and a person reads the replies. We keep the address and
-        the four numbers on this page, nothing else.
+        One email with this audit and a link to it. No sequence, no newsletter, and a person reads the replies. We
+        keep the address, the optional bits you fill in, and the numbers on this page. Nothing else.
       </p>
       <p className="hint mt-1">
         Straight answer on this build: mail goes out through Resend&apos;s test sender, which only delivers to the
@@ -82,7 +101,33 @@ export function LeadForm({ monthlySpend, monthlySaving, workloads }: Props) {
             className="rounded-xl border border-[var(--line)] bg-[#0c0e12] p-3 text-sm text-[var(--paper)]"
           />
         </label>
-        <button type="submit" className="btn btn-primary" disabled={status.kind === "sending"}>
+        <label className="grid gap-1 text-sm">
+          <span className="text-[var(--muted)]">Role (optional)</span>
+          <input
+            type="text"
+            value={role}
+            onChange={(event) => setRole(event.target.value)}
+            maxLength={60}
+            placeholder="Founding engineer"
+            className="rounded-xl border border-[var(--line)] bg-[#0c0e12] p-3 text-sm text-[var(--paper)]"
+          />
+        </label>
+        <label className="grid gap-1 text-sm">
+          <span className="text-[var(--muted)]">Monthly LLM spend (optional)</span>
+          <select
+            value={spendBand}
+            onChange={(event) => setSpendBand(event.target.value)}
+            className="rounded-xl border border-[var(--line)] bg-[#0c0e12] p-3 text-sm text-[var(--paper)]"
+          >
+            <option value="">Rather not say</option>
+            {SPEND_BANDS.map((band) => (
+              <option key={band} value={band}>
+                {BAND_LABELS[band]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button type="submit" className="btn btn-primary sm:col-span-2 md:col-span-1" disabled={status.kind === "sending"}>
           {status.kind === "sending" ? "Sending…" : "Send it"}
         </button>
       </div>

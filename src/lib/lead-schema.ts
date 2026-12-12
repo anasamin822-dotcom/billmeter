@@ -1,10 +1,13 @@
 import { z } from "zod";
+import { shareSchema } from "./report-share";
 
 /**
  * A lead is an email address and the numbers that were on screen when someone
  * typed it. Nothing else: no IP, no user agent, no free text field that could
  * collect something we did not ask for.
  */
+export const SPEND_BANDS = ["under-500", "500-2000", "2000-10000", "10000-plus"] as const;
+
 export const leadSchema = z.object({
   email: z
     .string()
@@ -14,6 +17,10 @@ export const leadSchema = z.object({
     .max(160)
     .regex(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, "That does not look like an email address."),
   name: z.string().trim().max(60).optional(),
+  role: z.string().trim().max(60).optional(),
+  spendBand: z.enum(SPEND_BANDS).optional(),
+  /** The workload lines, so the email can link to a saved report. Optional. */
+  lines: shareSchema.shape.lines.optional(),
   monthlySpend: z.number().min(0).max(100_000_000),
   monthlySaving: z.number().min(0).max(100_000_000),
   workloads: z.number().int().min(1).max(6),
