@@ -1,9 +1,14 @@
 # Media for the README
 
-`billmeter-walkthrough.mp4` is a 30 second walkthrough of the deployed app,
+`billmeter-walkthrough.mp4` is a 69 second walkthrough of the deployed app,
 built from stills of https://billmeter.vercel.app with captions added. It is a
-screenshot walkthrough, not a screen recording, and the first frame says so. If
-a real screen recording replaces it, keep this file as the fallback.
+screenshot walkthrough, not a screen recording, and the first frame says so. The
+pacing leaves room for a voice-over: each scene holds for about nine seconds. If
+a real screen recording with sound replaces it, keep this file as the fallback.
+
+Scene timings, if a voice-over is added: 0:00 title, 0:03 landing page, 0:12
+plain-English box, 0:22 the form, 0:31 the results, 0:41 one line in detail,
+0:50 the share link and email, 1:00 the public report.
 
 `screenshots/` holds the same stills as PNGs at 1280x720:
 
