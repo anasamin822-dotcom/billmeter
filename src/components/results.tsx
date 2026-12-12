@@ -2,6 +2,7 @@
 
 import { PROVIDER_LABELS, TASK_LABELS } from "@/lib/catalog";
 import { LeadForm } from "./lead-form";
+import { ShareButton } from "./share-button";
 import { money, percent } from "@/lib/format";
 import type { LeverBreakdown, LineResult, ReportResult } from "@/lib/types";
 
@@ -143,7 +144,7 @@ function LineCard({ result }: { result: LineResult }) {
   );
 }
 
-export function Results({ report }: { report: ReportResult }) {
+export function Results({ report, shared = false }: { report: ReportResult; shared?: boolean }) {
   const { totals } = report;
   const bigWin = totals.monthlySavings >= 1000;
   const smallWin = totals.monthlySavings < 50;
@@ -221,7 +222,21 @@ export function Results({ report }: { report: ReportResult }) {
         ))}
       </div>
 
-      <LeadForm monthlySpend={totals.currentMonthlyCost} monthlySaving={totals.monthlySavings} workloads={report.lines.length} />
+      {shared ? (
+        <p className="hint mt-8">
+          Want the same numbers for your own workloads? The audit is free and takes about thirty seconds.
+        </p>
+      ) : (
+        <ShareButton lines={report.lines.map((result) => result.line)} />
+      )}
+
+      {shared ? null : (
+        <LeadForm
+          monthlySpend={totals.currentMonthlyCost}
+          monthlySaving={totals.monthlySavings}
+          workloads={report.lines.length}
+        />
+      )}
 
       <p className="hint mt-6">
         Prices are list prices read from each provider on 11 December 2026 and stored in the repo. Batch pricing is

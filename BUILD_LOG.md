@@ -106,3 +106,28 @@ not elapsed days.
   cheaper clears the bar and no request moves, and a test keeps the two names
   from being the same model again.
 
+## Dec 12, 2026 - Day 4 (2h 20m)
+
+- Shareable audits. The workload lines are posted to `/api/reports`, saved in
+  Supabase, and the numbers are recomputed from them when someone opens the
+  link. Storing the inputs instead of the totals means a shared page can never
+  show a number the engine did not produce.
+- What the link holds: six numbers and a label per workload. No email, no name,
+  no IP, no user agent. A test asserts the stored object has exactly those keys,
+  so a field added to the form later cannot leak into a public page by accident.
+- Reading is deliberately awkward. The public key can insert a report but has no
+  select grant on the table; reads go through one database function that takes
+  an id. `GET /reports?select=id` comes back `permission denied`, which is the
+  point: nobody can list what other people shared. Ids are twelve characters
+  from an alphabet without look-alikes, so a link can be read aloud.
+- The share page carries its own social card: title with the monthly saving,
+  description with the before and after, and a 1200x630 image drawn at request
+  time from the same engine. The X card is `summary_large_image`.
+- Rates: ten new links an hour per IP, and a build with no database says so
+  instead of handing out links that go nowhere.
+- 52 tests. Nine new ones cover the payload shape, unknown models, the line cap,
+  id format and the no-database answer.
+- Two Next 16 details cost time: `export const dynamic` is refused once
+  `cacheComponents` is on, and a route that blocks on a database call needs
+  `export const instant = false` or it fails the prerender.
+
