@@ -14,10 +14,10 @@ Live: **https://billmeter.vercel.app**
 
 ## The demo
 
-- Video: [docs/billmeter-walkthrough.mp4](docs/billmeter-walkthrough.mp4) (69 s, 1.2 MB).
-  It is a labelled screenshot walkthrough, not a screen recording, and the first
-  frame says so. The storyboard and the voice-over script are in
-  [docs/README.md](docs/README.md).
+- Video: [docs/billmeter-walkthrough.mp4](docs/billmeter-walkthrough.mp4) (74 s,
+  1080p, 4.1 MB, with a voice-over). It is a labelled screenshot walkthrough, not
+  a screen recording, and the first frame says so. Scene timings and the notes on
+  how it was made are in [docs/README.md](docs/README.md).
 - A report anyone can open without an account:
   [billmeter.vercel.app/r/gqmxv6r8rdpz](https://billmeter.vercel.app/r/gqmxv6r8rdpz)
 

@@ -74,10 +74,12 @@ promising an email that will not arrive.
   role and monthly spend band, the "tell me when prices drop" button now points
   at a real anchor, and the confirmation mail carries a link to a saved report.
 - TESTS.md, written the same day as the tests it describes. 55 tests.
-- A captioned walkthrough video (69 s, 1280x720) built from five stills of the
-  live site, because there is no screen recorder here. The first frame says "not a
-  screen recording" so nobody is misled, and the README links it with the same
-  label.
+- A captioned walkthrough video built from five stills of the live site, because
+  there is no screen recorder here. The first frame says "not a screen recording"
+  so nobody is misled, and the README links it with the same label. The first cut
+  used a synthesised voice; the final one (74 s, 1080p) uses a real voice-over
+  recorded by Anas, cut to its own sentence boundaries so each sentence lands on
+  the screen it describes.
 - CUSTOMER_CONVERSATIONS.md, written from the three actual WhatsApp transcripts:
   names withheld at their request, spend ranges quoted as given ($250-350,
   $80-120, $400-500), four direct quotes each, and a "what it changed" line that
