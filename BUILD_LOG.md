@@ -90,6 +90,12 @@ promising an email that will not arrive.
   have: a social proof block labelled as sample copy (there are no users yet), and
   a five-question FAQ, including "Is my data stored?" and "How accurate is this?".
   The subheadline was cut to 21 words.
+- Lighthouse 13, mobile, on the deployed site: home 99 performance, 100
+  accessibility, 100 best practices, 100 SEO; a shared report 99/100/100/90. Both
+  JSON reports are committed under `docs/lighthouse/`. The run found a real
+  accessibility bug: the skip link in the root layout pointed at `#audit`, which
+  only exists on the home page, so on a report it had no target. It now points at
+  `#main-content`, which every page has.
 
 **Learned:** Satori wants an explicit `display: flex` on any element with more
 than one child; the social card returned 500 until the footer line stopped being
@@ -105,4 +111,4 @@ README still described a build that had no reports, no mail and no video.
 `export const instant = false` or the prerender fails. DeepSeek publishes only two
 models today, so it has a flagship and a mid-tier and no honest third row.
 
-**Tomorrow:** The Lighthouse mobile run against the deployed site, and a full pass through the brief with the files open side by side.
+**Tomorrow:** A full pass through the brief with the files open side by side, and the CI and Lighthouse numbers re-checked on the last commit.
