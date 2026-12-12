@@ -121,4 +121,10 @@ GTM, UNIT_ECONOMICS.
   "not a screen recording" so nobody is misled, and the README will link it with
   the same label. If a real screen recording replaces it, this stays as the
   fallback. Five 1280x720 screenshots are committed next to it.
+- The three customer conversations arrived and went into
+  CUSTOMER_CONVERSATIONS.md, written from the actual WhatsApp transcripts:
+  names withheld, spend ranges quoted as given ($250-350, $80-120, $400-500),
+  four direct quotes each, and a "what it changed" line that points at a real
+  decision in the engine rather than a compliment. Where the brief asks for
+  company stage and I never asked, the file says so instead of guessing.
 

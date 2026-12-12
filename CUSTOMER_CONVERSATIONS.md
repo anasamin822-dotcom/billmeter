@@ -1,66 +1,132 @@
 # Customer conversations
 
-**Status: not written yet.** The three conversations below are placeholders and
-contain no real quotes, no real names and no real companies. They are here so the
-structure is obvious, and they will be replaced with the real conversations
-before this goes anywhere near a reviewer.
+Three conversations, 12 December 2026, over WhatsApp text because that is how
+these three people answer. Same ten questions each, about ten minutes of their
+time. Names withheld at their request; I offered that in the first message and
+all three took it.
 
-Rule I am holding myself to: a made-up customer conversation is worse than an
-empty page. If the three real ones are not in this file, the file says so.
+The questions: what they run and why, rough monthly API spend, what eats most of
+it, whether a bill ever caught them out, what they would cut first, when they
+really need the bigger model, whether they have switched models, how they track
+cost today, the one thing they wish a tool did, and who decides.
 
----
-
-## Conversation 1 - [person, role, company] - [date]
-
-**How we spoke:** [call / chat / in person, how long]
-
-**What they run:** [models, rough monthly spend, what the workload is]
-
-**What they said, in their words:** [verbatim quotes only, nothing tidied up]
-
-**What surprised me:** [the thing they said that I did not expect]
-
-**What they asked for that I had not built:** [and whether it is in scope]
-
-**What it changed:** [a decision it moved, or "nothing yet"]
+A note on what is not here: I did not ask their company stage or headcount, so
+anything about stage below is marked as an inference rather than presented as
+something they told me.
 
 ---
 
-## Conversation 2 - [person, role, company] - [date]
+## Conversation 1 - "Client 1"
+**Role:** decides models with their tech lead ("Mostly me and our tech lead. We
+test models, compare quality and costs, and then decide"). Reads like a founder
+or engineering lead at a small product team. **Stage:** not asked; a two-person
+decision and a Google Sheet suggest an early team, which is an inference.
+**Spend:** $250-350 a month, "depends on how much we're testing and deploying".
 
-**How we spoke:**
+**What they run:** OpenAI and Anthropic. "GPT-4.1 mini handles most of our
+regular tasks, and we use Claude for some coding and more complex reasoning."
+They tried Gemini and never finished integrating it.
 
-**What they run:**
+**What they said:**
 
-**What they said, in their words:**
+> "Honestly, it's mostly repeated API calls and long context windows. Our
+> document processing feature eats quite a bit."
 
-**What surprised me:**
+> "Once we accidentally left a testing workflow running overnight. Didn't notice
+> until we checked the usage dashboard the next morning."
 
-**What they asked for that I had not built:**
+> "I'd start with caching. Then move repetitive tasks to smaller models. I
+> wouldn't immediately compromise on quality just to save money."
 
-**What it changed:**
+> "I'd love something that automatically tells me which prompts are unnecessarily
+> expensive and suggests cheaper alternatives without affecting output quality."
+
+**What surprised me:** they had already done the obvious work, moving off GPT-4
+because "the quality was good enough for those tasks". The gap is not knowing
+what to do, it is knowing which of the remaining calls are the expensive ones.
+
+**What it changed:** the quality requirement stayed a hard floor in the engine.
+The audit never recommends below the bar the person picked, and when nothing
+cheaper clears it the report says so instead of showing a number.
+
+**Not built:** prompt-level analysis. They want to know which prompts are
+expensive; BillMeter works one level up, at the workload line.
 
 ---
 
-## Conversation 3 - [person, role, company] - [date]
+## Conversation 2 - "Client 2"
 
-**How we spoke:**
+**Role:** solo developer building automation workflows for clients. "It's mostly
+me. I'm a small team, so I handle the technical decisions and choose models based
+on the client's requirements and project budget." **Stage:** not asked; solo
+operator by their own description. **Spend:** $80-120 a month, and rising: "It
+used to be lower, but I've been building more automation workflows recently."
 
-**What they run:**
+**What they run:** OpenAI for most automation, Gemini when they want to
+experiment with pricing and capabilities, Claude occasionally. "I don't really
+stick to one provider."
 
-**What they said, in their words:**
+**What they said:**
 
-**What surprised me:**
+> "Chatbots and customer support automation. Especially when users send long
+> messages or have multiple follow-up questions. Token usage adds up quickly."
 
-**What they asked for that I had not built:**
+> "I once forgot to set usage limits on a new workflow. It was making way more
+> API calls than I expected because of a loop in the automation."
 
-**What it changed:**
+> "A tool that monitors all providers in one place, predicts the monthly bill and
+> alerts me before spending gets out of control. Bonus points if it recommends
+> cheaper models automatically."
+
+> "I think 30% is achievable without sacrificing much."
+
+**What surprised me:** the fear is not the bill, it is the runaway loop. Both of
+the first two people described the same failure: something kept running and
+nobody noticed until the dashboard the next morning. That is a monitoring problem
+more than a pricing problem.
+
+**What it changed:** the tool shows the monthly figure before anyone signs up, and
+the "tell me when prices drop for my stack" signup is the cheap version of what
+they asked for. A live monitor across providers is a different product, and the
+report copy does not pretend otherwise.
 
 ---
 
-## What I am listening for
+## Conversation 3 - "Client 3"
+**Role:** engineer on a product team. "Our engineering lead usually makes the
+final call, but product and finance also have input. We look at quality, latency
+and cost before changing anything." **Stage:** not asked; product and
+finance in the room suggests a company past the first hires (inference).
+**Spend:** $400-500 a month, "it fluctuates depending on development activity and
+user traffic".
 
-Not "would you use this". The useful questions have been about the last bill:
-which line surprised them, who had to approve it, and what they did the last
-time a price changed. Two of the three conversations need to be with people who
-have actually paid an LLM bill, not people who might one day.
+**What they run:** OpenAI, Anthropic and Gemini. "GPT models handle most of our
+application tasks, Claude is useful for coding and complex reasoning."
+
+**What they said:**
+
+> "Every conversation involves multiple requests, and we're also passing
+> conversation history to maintain context. That's where a lot of tokens go."
+
+> "We didn't realize how much the longer prompts would increase token
+> consumption. The monthly bill jumped quite a bit."
+
+> "I'd love a platform that tracks spending by individual feature, identifies
+> expensive prompts, compares model performance and tells us where we can save
+> money."
+
+> "The cheapest model isn't always the cheapest solution. If it gives poor
+> responses and requires three retries, you've probably saved nothing."
+
+**What surprised me:** that last line, from the person with the largest bill. It
+is the best argument for the honest zero I heard all day: cheap plus retries is
+not cheap, which is why the engine prices the recommended model on the traffic it
+can really handle.
+
+**What it changed:** the report says plainly when a line is already efficient
+instead of inventing a saving, and each line says what does not apply ("no
+traffic can wait, so the batch price does not apply"). Their "by feature" ask is
+why the form takes a line per workload.
+
+**Not built:** recommendations from real usage. BillMeter asks for the numbers by
+hand; a provider usage API is the next thing.
