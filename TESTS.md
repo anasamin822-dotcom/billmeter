@@ -7,7 +7,7 @@ command.
 
 | File | What it protects |
 | --- | --- |
-| `tests/cost-engine.test.ts` | Prices, levers, recommendations, totals (17 tests) |
+| `tests/cost-engine.test.ts` | Prices, levers, recommendations, totals (16 tests) |
 | `tests/intake.test.ts` | The schema the model's answer has to satisfy (6) |
 | `tests/intake-route.test.ts` | The `/api/intake` route end to end, with the model stubbed (3) |
 | `tests/intake-provider.test.ts` | Talking to the model: missing key, good JSON, bad JSON, upstream error (4) |
