@@ -116,3 +116,9 @@ two models today, so it has a flagship and a mid-tier and no honest third row.
 **Tomorrow:** The docs the brief reads most closely: README with screenshots and
 a demo video, ARCHITECTURE, PRICING_SOURCES, MODEL_TIERS, LANDING_COPY, METRICS,
 GTM, UNIT_ECONOMICS.
+- Recorded the demo as a 30 second captioned walkthrough built from stills of
+  the live site, because I have no screen recorder here. The first frame says
+  "not a screen recording" so nobody is misled, and the README will link it with
+  the same label. If a real screen recording replaces it, this stays as the
+  fallback. Five 1280x720 screenshots are committed next to it.
+
