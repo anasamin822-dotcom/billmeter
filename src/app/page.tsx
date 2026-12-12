@@ -109,7 +109,7 @@ export default function Home() {
           <h3 className="text-lg font-semibold">Providers covered</h3>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2 md:grid-cols-3">
             {PROVIDERS.map((provider) => (
-              <li key={provider} className="flex items-baseline justify-between gap-3 text-sm">
+              <li key={provider} className="flex items-baseline justify-between gap-6 border-b border-[var(--line)] pb-2 text-sm">
                 <span>{PROVIDER_LABELS[provider]}</span>
                 <span className="hint">{MODELS.filter((m) => m.provider === provider).length} models</span>
               </li>
