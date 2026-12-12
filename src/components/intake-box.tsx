@@ -99,8 +99,9 @@ export function IntakeBox({ onParsed }: Props) {
       />
 
       <p className="hint mt-2">
-        This description goes to our server and to Google&apos;s Gemini model, only to pull the numbers out of it. The
-        fields below are worked out in your browser and nothing is sent anywhere until you ask us to save it.
+        This description goes to our server and to Google&apos;s Gemini model, only to pull the numbers out of it, and
+        it is not kept. The fields below are worked out in your browser, and they are not sent anywhere until you ask
+        us to save them.
       </p>
 
       <div className="mt-3 flex flex-wrap items-center gap-3">
