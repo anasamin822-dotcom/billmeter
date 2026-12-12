@@ -77,8 +77,10 @@ again in code by `parseIntake()` in `src/lib/intake-schema.ts` with Zod.
   `gemini-3-flash-preview` (about 4 seconds) with `gemini-flash-lite-latest` behind it
   (about 2 seconds). One fallback, no retries: a slow reader is worse than the manual
   form.
-- **Max output 900 tokens.** Six lines of JSON fits comfortably; anything longer is
-  the model rambling, and the cap bounds the cost per call.
+- **Max output 8192 tokens.** Six lines of JSON is about 900 tokens, but on a
+  thinking model those tokens share the budget with the reasoning, and a 900 cap
+  cut the answer off mid-object. 8192 is the ceiling the budget check assumes
+  (8000) plus slack, and it still bounds the cost of a call.
 
 ## What did not work
 

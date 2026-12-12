@@ -20,6 +20,7 @@ so the quotes can be checked against the source instead of taken on trust.
 ## Conversation 1 - "Client 1"
 
 ![Screenshot of the WhatsApp conversation, name withheld](docs/customer-interviews/interview-1.png)
+
 **Role:** decides models with their tech lead ("Mostly me and our tech lead. We
 test models, compare quality and costs, and then decide"). Reads like a founder
 or engineering lead at a small product team. **Stage:** not asked; a two-person
@@ -100,6 +101,7 @@ report copy does not pretend otherwise.
 ## Conversation 3 - "Client 3"
 
 ![Screenshot of the WhatsApp conversation, name withheld](docs/customer-interviews/interview-3.png)
+
 **Role:** engineer on a product team. "Our engineering lead usually makes the
 final call, but product and finance also have input. We look at quality, latency
 and cost before changing anything." **Stage:** not asked; product and
