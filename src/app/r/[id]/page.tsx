@@ -47,7 +47,7 @@ export default async function SharedReport({ params }: { params: Promise<{ id: s
   if (!report) notFound();
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-5 py-10 md:py-14">
+    <main id="main-content" className="mx-auto w-full max-w-5xl px-5 py-10 md:py-14">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2 text-sm font-semibold tracking-tight">
           <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />

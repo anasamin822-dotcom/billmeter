@@ -6,7 +6,7 @@ export default function Home() {
   const providerCount = PROVIDERS.length;
 
   return (
-    <main>
+    <main id="main-content">
       <header className="wrap flex items-center justify-between py-6">
         <div className="flex items-center gap-2">
           <span
