@@ -127,4 +127,8 @@ GTM, UNIT_ECONOMICS.
   four direct quotes each, and a "what it changed" line that points at a real
   decision in the engine rather than a compliment. Where the brief asks for
   company stage and I never asked, the file says so instead of guessing.
+- Each conversation now carries the screenshot of the actual WhatsApp thread,
+  committed under docs/customer-interviews/. The quotes in the file can be
+  checked against the source instead of taken on trust, which is the point of
+  asking for real conversations in the first place.
 

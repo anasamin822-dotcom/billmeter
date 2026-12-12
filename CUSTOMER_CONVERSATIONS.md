@@ -12,11 +12,14 @@ cost today, the one thing they wish a tool did, and who decides.
 
 A note on what is not here: I did not ask their company stage or headcount, so
 anything about stage below is marked as an inference rather than presented as
-something they told me.
+something they told me. Each section carries the screenshot of the actual chat,
+so the quotes can be checked against the source instead of taken on trust.
 
 ---
 
 ## Conversation 1 - "Client 1"
+
+![Screenshot of the WhatsApp conversation, name withheld](docs/customer-interviews/interview-1.png)
 **Role:** decides models with their tech lead ("Mostly me and our tech lead. We
 test models, compare quality and costs, and then decide"). Reads like a founder
 or engineering lead at a small product team. **Stage:** not asked; a two-person
@@ -56,6 +59,8 @@ expensive; BillMeter works one level up, at the workload line.
 
 ## Conversation 2 - "Client 2"
 
+![Screenshot of the WhatsApp conversation, name withheld](docs/customer-interviews/interview-2.png)
+
 **Role:** solo developer building automation workflows for clients. "It's mostly
 me. I'm a small team, so I handle the technical decisions and choose models based
 on the client's requirements and project budget." **Stage:** not asked; solo
@@ -93,6 +98,8 @@ report copy does not pretend otherwise.
 ---
 
 ## Conversation 3 - "Client 3"
+
+![Screenshot of the WhatsApp conversation, name withheld](docs/customer-interviews/interview-3.png)
 **Role:** engineer on a product team. "Our engineering lead usually makes the
 final call, but product and finance also have input. We look at quality, latency
 and cost before changing anything." **Stage:** not asked; product and
