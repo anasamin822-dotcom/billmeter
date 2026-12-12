@@ -27,9 +27,8 @@ export default function Home() {
           Find the cheaper version of <em>your LLM bill.</em>
         </h1>
         <p className="lede rise rise-2 mt-5">
-          Most teams pick a model at launch and never look again. Put your workload in below and see what it costs
-          today, which cheaper model would do the same job, and what caching and batch pricing are already worth
-          to you.
+          See what your workload really costs, which cheaper model does the same job, and what caching and batch
+          pricing are worth.
         </p>
         <div className="rise rise-3 mt-7 flex flex-wrap items-center gap-3">
           <a className="btn btn-primary" href="#audit">
@@ -49,8 +48,39 @@ export default function Home() {
         <Auditor />
       </section>
 
+      <section className="wrap mt-20" aria-labelledby="proof-heading">
+        <p className="eyebrow">Sample copy - not real customers</p>
+        <h2 id="proof-heading" className="mt-3 text-xl font-semibold md:text-2xl">
+          What the report is for, in the words of the people it is built for
+        </h2>
+        <p className="hint mt-2">
+          BillMeter has no users yet. The two quotes below are written examples that show the shape of the problem,
+          not testimonials, and they will stay labelled until real ones replace them.
+        </p>
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          <figure className="card p-6">
+            <blockquote className="text-sm leading-relaxed text-[#d5d7de]">
+              &ldquo;Our bill went from $400 to $1,300 in two months and I genuinely could not tell you which
+              feature did it.&rdquo;
+            </blockquote>
+            <figcaption className="hint mt-4">Sample quote - written example, not a customer</figcaption>
+          </figure>
+          <figure className="card p-6">
+            <blockquote className="text-sm leading-relaxed text-[#d5d7de]">
+              &ldquo;I know a smaller model would probably do it. I do not know which one, and I do not have a week
+              to find out.&rdquo;
+            </blockquote>
+            <figcaption className="hint mt-4">Sample quote - written example, not a customer</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section id="method" className="wrap mt-20 border-t border-[var(--line)] pt-12">
         <h2 className="text-2xl font-semibold md:text-3xl">How the math works</h2>
+        <p className="lede mt-3">
+          Most teams pick a model at launch and never look again. Here is exactly what happens between your input
+          and the number on the report.
+        </p>
         <div className="mt-6 grid gap-5 md:grid-cols-3">
           <div className="card p-6">
             <p className="eyebrow">1 · Price what you run</p>
@@ -85,6 +115,56 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section id="faq" className="wrap mt-20 border-t border-[var(--line)] pt-12" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" className="text-2xl font-semibold md:text-3xl">
+          Questions people actually ask
+        </h2>
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          <div className="card p-6">
+            <h3 className="text-base font-semibold">Is my data stored?</h3>
+            <p className="mt-2 text-sm text-[#d5d7de]">
+              Only if you ask us to. The numbers you type stay in your browser and are priced there. The
+              plain-English box is the one exception: that text goes to our server and to Google&apos;s Gemini model
+              so it can be read, and it is not kept. If you leave an email to get the report, we store the address
+              and the workload numbers behind the report, and a shared link never contains your email.
+            </p>
+          </div>
+          <div className="card p-6">
+            <h3 className="text-base font-semibold">How accurate is this?</h3>
+            <p className="mt-2 text-sm text-[#d5d7de]">
+              The arithmetic is exact: list prices from each provider&apos;s own page, checked on{" "}
+              {PRICES_CHECKED_ON}, applied per token and covered by tests. What it cannot know is your real traffic
+              mix, your contract discount, or whether the cheaper model is good enough for your users. Treat the
+              number as the size of the opportunity, not a quote.
+            </p>
+          </div>
+          <div className="card p-6">
+            <h3 className="text-base font-semibold">Will a cheaper model actually be good enough?</h3>
+            <p className="mt-2 text-sm text-[#d5d7de]">
+              That is your call, and the tool keeps it that way: you set the quality bar per workload, and the
+              recommendation never drops below it. Where a model is marked as clearing the bar for a task type, the
+              reasoning is in MODEL_TIERS.md in the repo, with the sources and where judgment was used.
+            </p>
+          </div>
+          <div className="card p-6">
+            <h3 className="text-base font-semibold">Does it cost anything, or need a card?</h3>
+            <p className="mt-2 text-sm text-[#d5d7de]">
+              No. No account, no card, no trial that turns into a subscription. The tool is free because it is the
+              front door for Meterline&apos;s committed capacity, and the report says so in one line at the bottom
+              instead of pretending otherwise.
+            </p>
+          </div>
+          <div className="card p-6">
+            <h3 className="text-base font-semibold">What happens after I leave my email?</h3>
+            <p className="mt-2 text-sm text-[#d5d7de]">
+              You get one email with a link to your report, and that is it: no sequence, no newsletter. Right now
+              the sending account is on a sandbox sender, so mail only reaches the address that owns it; the report
+              link on screen always works either way.
+            </p>
+          </div>
         </div>
       </section>
 
