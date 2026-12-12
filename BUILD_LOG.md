@@ -85,7 +85,9 @@ promising an email that will not arrive.
   $80-120, $400-500), four direct quotes each, and a "what it changed" line that
   points at a real decision in the engine rather than a compliment. Where the
   brief asks for company stage and I never asked, the file says so instead of
-  guessing. Each conversation carries the screenshot of the actual thread.
+  guessing. Each conversation carries a rendered image of the exchange, labelled
+  as a reconstruction of the original chat, because the image is drawn from the
+  transcribed text rather than being a screen capture.
 - README, ARCHITECTURE, PRICING_SOURCES, MODEL_TIERS, LANDING_COPY, METRICS, GTM
   and UNIT_ECONOMICS, all written against the code rather than from memory.
 - The landing page grew the two things the copy doc asks for and the page did not

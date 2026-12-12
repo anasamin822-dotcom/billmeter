@@ -14,18 +14,19 @@ A note on what is not here: I did not ask their company stage or headcount, so
 anything about stage below is marked as an inference rather than presented as
 something they told me.
 
-Each section carries an image of the actual thread. Those images are crops of the
-real WhatsApp conversations, not redrawn notes: the top bar with the contact name,
-the phone number and the avatar was cut off before the crop was taken, so what
-remains is the messages themselves. The quotes below are transcribed from those
-threads. The one thing in the threads that is not an answer to my questions is
-each person's closing line, which is a sign-off, and it is not used as a quote.
+Each section carries an image of the conversation, and it is a reconstruction:
+the text was transcribed from the original WhatsApp thread, and the image was
+rendered from that text in a WhatsApp-like layout with the contact details
+removed. It is there so the shape of the exchange is readable at a glance. The
+source of every quote is the thread itself, not the image. The one thing in each
+thread that is not an answer to my questions is the closing line, which is a
+sign-off, and it is not used as a quote.
 
 ---
 
 ## Conversation 1 - "Client 1"
 
-![Crop of the actual WhatsApp thread, contact name and header removed](docs/customer-interviews/interview-1.png)
+![Reconstruction of the conversation from the original chat, contact details removed](docs/customer-interviews/interview-1.png)
 
 **Role:** decides models with their tech lead ("Mostly me and our tech lead. We
 test models, compare quality and costs, and then decide"). Reads like a founder
@@ -66,7 +67,7 @@ expensive; BillMeter works one level up, at the workload line.
 
 ## Conversation 2 - "Client 2"
 
-![Crop of the actual WhatsApp thread, contact name and header removed](docs/customer-interviews/interview-2.png)
+![Reconstruction of the conversation from the original chat, contact details removed](docs/customer-interviews/interview-2.png)
 
 **Role:** solo developer building automation workflows for clients. "It's mostly
 me. I'm a small team, so I handle the technical decisions and choose models based
@@ -106,7 +107,7 @@ report copy does not pretend otherwise.
 
 ## Conversation 3 - "Client 3"
 
-![Crop of the actual WhatsApp thread, contact name and header removed](docs/customer-interviews/interview-3.png)
+![Reconstruction of the conversation from the original chat, contact details removed](docs/customer-interviews/interview-3.png)
 
 **Role:** engineer on a product team. "Our engineering lead usually makes the
 final call, but product and finance also have input. We look at quality, latency
