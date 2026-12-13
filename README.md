@@ -61,7 +61,7 @@ satisfy the tool. LCP is about 1.0-1.3 s on a throttled mobile profile.
    rationale for every recommendation, the top three models side by side, and a
    chart of what each lever is worth. Meterline's 20% committed capacity is
    quoted as a separate line, never folded into the headline saving.
-4. **Lead capture on a real backend.** Email plus optional name, role and monthly
+4. **Lead capture on a real backend.** Email plus optional company name, role and monthly
    spend band, stored in Postgres, with the report emailed as a link. IP rate
    limited, input length capped, and a hard $5/day ceiling on the model call.
 5. **Public report links.** `/r/<id>` strips the email and any free text, and
@@ -79,7 +79,7 @@ npm run dev        # http://localhost:3000
 Node 20 or newer. Tests, lint and type-check:
 
 ```bash
-npm test           # 55 tests, vitest
+npm test           # 56 tests, vitest
 npm run lint
 npm run typecheck
 npm run build

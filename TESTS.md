@@ -1,6 +1,6 @@
 # TESTS
 
-55 tests in 8 files, run with `npm test`. Everything below runs without a
+56 tests in 8 files, run with `npm test`. Everything below runs without a
 network, a database or an API key, which is the point: the parts that decide a
 number are the parts that get tested on every push, and CI runs the same
 command.
@@ -11,7 +11,7 @@ command.
 | `tests/intake.test.ts` | The schema the model's answer has to satisfy (6) |
 | `tests/intake-route.test.ts` | The `/api/intake` route end to end, with the model stubbed (3) |
 | `tests/intake-provider.test.ts` | Talking to the model: missing key, good JSON, bad JSON, upstream error (4) |
-| `tests/leads.test.ts` | Lead validation, honeypot, storage honesty, optional fields (9) |
+| `tests/leads.test.ts` | Lead validation, honeypot, storage honesty, optional fields (10) |
 | `tests/report-share.test.ts` | What a public report may contain, and the route (8) |
 | `tests/workload-check.test.ts` | The form check that names the field that is wrong (5) |
 | `tests/budget.test.ts` | The daily model cap (4) |

@@ -84,7 +84,7 @@ english ──► /api/intake ──► Gemini ──► form     └─► shar
    those lines, stores the snapshot in `reports`, and returns a 12-character id.
    `/r/<id>` reads it back through `get_report`, a `security definer` function
    that takes an id, so there is no way to list other people's reports.
-9. **Lead.** The lead form posts email plus optional name, role and spend band.
+9. **Lead.** The lead form posts email plus optional company name, role and spend band.
    The route validates, inserts into `leads`, saves the report, and asks Resend to
    mail the report link. If mail fails, the lead is still stored and the response
    says which part worked.

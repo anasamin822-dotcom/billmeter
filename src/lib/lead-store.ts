@@ -3,7 +3,7 @@ import type { LeadPayload } from "./lead-schema";
 
 export interface StoredLead extends Record<string, unknown> {
   email: string;
-  name: string | null;
+  company: string | null;
   role: string | null;
   spendBand: string | null;
   monthlySpend: number;
@@ -23,7 +23,7 @@ export function leadsInMemory(): StoredLead[] {
 export async function saveLead(lead: LeadPayload): Promise<{ stored: boolean; durable: boolean }> {
   const row: StoredLead = {
     email: lead.email,
-    name: lead.name ?? null,
+    company: lead.company ?? null,
     role: lead.role ?? null,
     spendBand: lead.spendBand ?? null,
     monthlySpend: lead.monthlySpend,
@@ -36,7 +36,8 @@ export async function saveLead(lead: LeadPayload): Promise<{ stored: boolean; du
     // Postgres columns are snake_case; the app speaks camelCase.
     const written = await insertRow("leads", {
       email: row.email,
-      name: row.name,
+      // The column predates the label; it holds the company name.
+      name: row.company,
       role: row.role,
       spend_band: row.spendBand,
       monthly_spend: row.monthlySpend,

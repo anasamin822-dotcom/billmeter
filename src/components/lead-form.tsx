@@ -25,7 +25,7 @@ type Status = { kind: "idle" } | { kind: "sending" } | { kind: "done"; message: 
 export function LeadForm({ monthlySpend, monthlySaving, workloads, lines, heading, anchorId }: Props) {
   const id = useId();
   const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
+  const [company, setCompany] = useState("");
   const [role, setRole] = useState("");
   const [spendBand, setSpendBand] = useState("");
   const [trap, setTrap] = useState("");
@@ -42,7 +42,7 @@ export function LeadForm({ monthlySpend, monthlySaving, workloads, lines, headin
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           email,
-          name: name.trim() || undefined,
+          company: company.trim() || undefined,
           role: role.trim() || undefined,
           spendBand: spendBand || undefined,
           lines: lines?.length ? lines : undefined,
@@ -59,7 +59,7 @@ export function LeadForm({ monthlySpend, monthlySaving, workloads, lines, headin
       }
       setStatus({ kind: "done", message: payload.message ?? "Saved." });
       setEmail("");
-      setName("");
+      setCompany("");
       setRole("");
       setSpendBand("");
     } catch {
@@ -92,12 +92,13 @@ export function LeadForm({ monthlySpend, monthlySaving, workloads, lines, headin
           />
         </label>
         <label className="grid gap-1 text-sm">
-          <span className="text-[var(--muted)]">Name (optional)</span>
+          <span className="text-[var(--muted)]">Company (optional)</span>
           <input
             type="text"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
+            value={company}
+            onChange={(event) => setCompany(event.target.value)}
             maxLength={60}
+            placeholder="Acme Inc"
             className="rounded-xl border border-[var(--line)] bg-[#0c0e12] p-3 text-sm text-[var(--paper)]"
           />
         </label>

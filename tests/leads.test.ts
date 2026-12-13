@@ -69,6 +69,19 @@ describe("optional lead fields", () => {
     expect(parsed.lead.spendBand).toBe("500-2000");
   });
 
+  it("accepts an optional company name", () => {
+    const parsed = parseLead({
+      email: "dev@example.com",
+      monthlySpend: 900,
+      monthlySaving: 120,
+      workloads: 2,
+      company: "Acme Robotics",
+    });
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(parsed.lead.company).toBe("Acme Robotics");
+  });
+
   it("refuses a spend band that is not one of the four", () => {
     const parsed = parseLead({
       email: "dev@example.com",

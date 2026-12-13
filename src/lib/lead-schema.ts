@@ -16,7 +16,8 @@ export const leadSchema = z.object({
     .min(6)
     .max(160)
     .regex(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, "That does not look like an email address."),
-  name: z.string().trim().max(60).optional(),
+  /** Optional company name. The database column is still called `name`. */
+  company: z.string().trim().max(60).optional(),
   role: z.string().trim().max(60).optional(),
   spendBand: z.enum(SPEND_BANDS).optional(),
   /** The workload lines, so the email can link to a saved report. Optional. */
