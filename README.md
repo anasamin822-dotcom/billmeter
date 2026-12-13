@@ -15,19 +15,19 @@ Live: **https://billmeter.vercel.app**
 ## The demo
 
 - Video: [docs/billmeter-walkthrough.mp4](docs/billmeter-walkthrough.mp4) (74 s,
-  1080p, 4.1 MB, with a voice-over). It is a labelled screenshot walkthrough, not
+  1080p, 3.4 MB, with a voice-over). It is a labelled screenshot walkthrough, not
   a screen recording, and the first frame says so. Scene timings and the notes on
   how it was made are in [docs/README.md](docs/README.md).
 - A report anyone can open without an account:
   [billmeter.vercel.app/r/gqmxv6r8rdpz](https://billmeter.vercel.app/r/gqmxv6r8rdpz)
 
-![The headline result](docs/screenshots/02-results.png)
+![The headline result](docs/screenshots/04-results.png)
 
-![Line by line, with the reasoning for each lever](docs/screenshots/03-line-by-line.png)
+![Line by line, with the reasoning for each lever](docs/screenshots/05-line-by-line.png)
 
-![Share link and the email capture](docs/screenshots/04-share-and-email.png)
+![Share link and the email capture](docs/screenshots/06-share-and-email.png)
 
-![The public report, PII stripped](docs/screenshots/05-shared-report.png)
+![The public report, PII stripped](docs/screenshots/07-shared-report.png)
 
 ## Lighthouse, mobile
 

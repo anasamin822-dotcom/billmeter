@@ -116,3 +116,38 @@ README still described a build that had no reports, no mail and no video.
 models today, so it has a flagship and a mid-tier and no honest third row.
 
 **Tomorrow:** A full pass through the brief with the files open side by side, and the CI and Lighthouse numbers re-checked on the last commit.
+
+## Day 3 — 2026-12-13
+**Hours worked:** 1h 30m
+
+**Shipped today:**
+- Re-shot every screenshot at native 1920x1080 from the live site. To get the
+  numbers in the voice-over exactly right, I read the stored report back through
+  `get_report`, seeded the form's localStorage with those two workload lines, and
+  ran the audit in the browser: $2,880 a month today, $66.14 after the levers,
+  $33,766 a year, which is what the recording says.
+- Rebuilt `docs/billmeter-walkthrough.mp4` from those stills at native 1080p, on
+  the same 74.19 s voice-over timeline, and checked a frame from each scene before
+  calling it done.
+- Seven stills now instead of five: hero, plain-English box, form, results, line
+  by line, share and email, public report. README and docs/README list them.
+- Two copy fixes: the disclosure under the intake box and the line under the form
+  both said "nothing is sent anywhere" in a way that could be read as covering the
+  intake text too. Both now name exactly what they are about.
+- Corrected the interview image captions to "Reconstruction of the conversation
+  from the original chat, contact details removed", with a paragraph saying the
+  text was transcribed from the thread and the image rendered from that text. My
+  earlier caption called them crops of the thread, which they are not.
+
+**Learned:** The report id is enough to get the exact workload back, which turned
+a guessing game ("what did I type to get $2,880?") into a lookup. The other thing
+I learned is about evidence: two files being byte-identical proves I copied the
+file, not that the file is a screen capture. When the person who supplied it says
+it was rendered from a transcript, that is the better answer, and I had written a
+claim I could not actually check.
+
+**Stuck on:** Nothing blocking. Lighthouse still scores the report page 90 on SEO
+for a "missing meta description" that the served HTML clearly has; I left the
+number as measured rather than change the page to satisfy the tool.
+
+**Tomorrow:** The fixes the brief pass turns up, and the Day 4 entry.
