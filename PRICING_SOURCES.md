@@ -70,7 +70,7 @@ Source: https://home.cloud.groq.io/pricing - checked 2026-12-11
 
 ## What is an assumption rather than a published price
 
-Three things in the engine are not read off a page, and each is marked here so
+Four things in the engine are not read off a page, and each is marked here so
 nobody has to guess which numbers are quoted and which are modelled.
 
 1. **The batch lever is 50% for every model.** That is the published batch or
@@ -81,7 +81,13 @@ nobody has to guess which numbers are quoted and which are modelled.
 2. **Meterline's committed capacity is 20% off the optimised spend.** That is the
    fictional company's stated offer, not a market price, and it is always shown
    as its own line under the headline saving rather than folded into it.
-3. **Nothing else is modelled.** No enterprise discounts, no committed-use
+3. **The routing split is a modelling assumption.** The share of traffic that
+   could move to a smaller model is set per task type (35% for chat, 50% for
+   classification, 30% summarisation, 20% RAG, 10% code, 5% agentic, halved when
+   the user needs frontier quality). The table and the reasoning are in
+   [ARCHITECTURE.md](ARCHITECTURE.md), and every report prints the percentage it
+   used.
+4. **Nothing else is modelled.** No enterprise discounts, no committed-use
    pricing, no regional multipliers, no free tiers. The engine prices list rates
    and says so.
 

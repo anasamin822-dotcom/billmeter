@@ -123,6 +123,27 @@ without a domain.
 
 **Vercel.** Push to main, it builds, it is live. The free tier covers this.
 
+## The one number in the engine that is an assumption
+
+Every price traces to a provider page, and every quality band is written down in
+MODEL_TIERS.md. The routing lever needs one more thing: how much of a workload
+could actually move to a smaller model. Nothing in a workload form tells you that,
+so the engine assumes a share by task type and says so on the page:
+
+| Task type | Share assumed routable | Why |
+| --- | --- | --- |
+| Classification / extraction | 50% | A closed label set: the easy half is genuinely easy |
+| Chat assistant | 35% | Most chat turns are short; the rest need the bigger model |
+| Summarisation | 30% | Short documents route, long ones do not |
+| RAG / Q&A | 20% | Answers that cite retrieved text need the stronger model |
+| Code generation | 10% | A wrong line costs more than the tokens saved |
+| Agentic / multi-step | 5% | Loops fail quietly on small models |
+
+A "must stay frontier" requirement halves each of those shares, because the hard
+half of the traffic has to stay where it is. The routing rationale on every report
+prints the percentage it used and says plainly that it is an assumption rather
+than a measurement, so nobody reads it as a fact about their own traffic.
+
 ## How LLM cost and latency stay bounded
 
 The model is used for exactly one thing, and it is the only thing that can spend

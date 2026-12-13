@@ -195,7 +195,7 @@ export function evaluateLine(line: WorkloadLine): LineResult {
       explanation:
         easy === null || easy.id === recommendedModel.id
           ? "Nothing cheaper clears the quality bar for this traffic, so no request moves."
-          : `${Math.round(share * 100)}% of requests go to ${easy.name}, the rest stay on ${recommendedModel.name}.`,
+          : `${Math.round(share * 100)}% of requests go to ${easy.name}, the rest stay on ${recommendedModel.name}. That split is an assumption by task type, not a measurement of your traffic.`,
     },
   ];
 
