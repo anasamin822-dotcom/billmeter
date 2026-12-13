@@ -2,8 +2,14 @@
 
 Three conversations, 12 December 2026, over WhatsApp text because that is how
 these three people answer. Same ten questions each, about ten minutes of their
-time. Names withheld at their request; I offered that in the first message and
-all three took it.
+time. They appear as Customer A, B and C.
+
+Everything identifying is removed. No names, handles, phone numbers, email
+addresses, company names, profile photos, order or invoice references, and no
+links back to the original threads. What is left is role, rough monthly spend,
+the work they run, and their answers in their own words. The images are
+reconstructions of the exchange, drawn from the transcribed text with the contact
+details left out, not screen captures of the threads.
 
 The questions: what they run and why, rough monthly API spend, what eats most of
 it, whether a bill ever caught them out, what they would cut first, when they
@@ -24,9 +30,9 @@ sign-off, and it is not used as a quote.
 
 ---
 
-## Conversation 1 - "Client 1"
+## Conversation 1 - Customer A
 
-![Reconstruction of the conversation from the original chat, contact details removed](docs/customer-interviews/interview-1.png)
+![Reconstruction of the conversation with Customer A from the original chat, contact details removed](docs/customer-interviews/interview-1.png)
 
 **Role:** decides models with their tech lead ("Mostly me and our tech lead. We
 test models, compare quality and costs, and then decide"). Reads like a founder
@@ -65,9 +71,9 @@ expensive; BillMeter works one level up, at the workload line.
 
 ---
 
-## Conversation 2 - "Client 2"
+## Conversation 2 - Customer B
 
-![Reconstruction of the conversation from the original chat, contact details removed](docs/customer-interviews/interview-2.png)
+![Reconstruction of the conversation with Customer B from the original chat, contact details removed](docs/customer-interviews/interview-2.png)
 
 **Role:** solo developer building automation workflows for clients. "It's mostly
 me. I'm a small team, so I handle the technical decisions and choose models based
@@ -105,9 +111,9 @@ report copy does not pretend otherwise.
 
 ---
 
-## Conversation 3 - "Client 3"
+## Conversation 3 - Customer C
 
-![Reconstruction of the conversation from the original chat, contact details removed](docs/customer-interviews/interview-3.png)
+![Reconstruction of the conversation with Customer C from the original chat, contact details removed](docs/customer-interviews/interview-3.png)
 
 **Role:** engineer on a product team. "Our engineering lead usually makes the
 final call, but product and finance also have input. We look at quality, latency

@@ -32,7 +32,7 @@ newsletter.
 - **Reddit:** r/LocalLLaMA cost threads, r/OpenAI and r/Anthropic when someone
   posts a usage screenshot, r/ExperiencedDevs "how do you keep AI costs sane".
 - **Discords:** Latent Space, the OpenAI and Anthropic developer communities, and
-  the build-in-public servers where solo devs like Client 2 hang out.
+  the build-in-public servers where solo devs like Customer B hang out.
 - **X:** the few accounts that post real usage numbers rather than benchmarks.
   People reply to those threads with their own bills, which is the highest-intent
   traffic this tool will ever see.
@@ -49,7 +49,7 @@ newsletter.
    convinces anyone before a crowd sees it.
 2. **Days 6-10: two posts, one per community, each carrying a real audit.**
    r/LocalLLaMA on "what the four levers are actually worth, with the maths", and
-   the solo-dev Discord on the runaway-loop story from Client 2.
+   the solo-dev Discord on the runaway-loop story from Customer B.
 3. **Days 11-20: Show HN** with the honest angle: a free cost audit, no login, and
    a page that says where the tool can be wrong. The comments are the research.
 4. **Days 21-30: the three interviewees get it first**, plus anyone who asked a
