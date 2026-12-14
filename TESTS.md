@@ -1,6 +1,6 @@
 # TESTS
 
-56 tests in 8 files, run with `npm test`. Everything below runs without a
+63 tests in 9 files, run with `npm test`. Everything below runs without a
 network, a database or an API key, which is the point: the parts that decide a
 number are the parts that get tested on every push, and CI runs the same
 command.
@@ -15,6 +15,7 @@ command.
 | `tests/report-share.test.ts` | What a public report may contain, and the route (8) |
 | `tests/workload-check.test.ts` | The form check that names the field that is wrong (5) |
 | `tests/budget.test.ts` | The daily model cap (4) |
+| `tests/catalog.test.ts` | The price table itself: sources, positive prices, cache prices below full price, a band for every task, every provider's tiers (7) |
 
 ## The five the brief asks for: cost engine, including no double counting
 

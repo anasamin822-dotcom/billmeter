@@ -151,3 +151,31 @@ for a "missing meta description" that the served HTML clearly has; I left the
 number as measured rather than change the page to satisfy the tool.
 
 **Tomorrow:** The fixes the brief pass turns up, and the Day 4 entry.
+
+## Day 4 — 2026-12-14
+**Hours worked:** 1h 10m
+
+**Shipped today:**
+- Seven new tests on the price table itself (`tests/catalog.test.ts`): every row
+  carries an https source, every price is positive, a cache read is always cheaper
+  than the full input price, every model has a quality band for every task type,
+  every provider has a flagship and a mid tier, and DeepSeek alone is allowed to
+  skip the small tier because it does not publish one. 63 tests now.
+- Re-ran Lighthouse mobile on the deployed site: home 97 performance, 100
+  accessibility, 100 best practices, 100 SEO; a shared report 96/100/100/100, LCP
+  0.9-1.2 s. Both JSON reports replaced in `docs/lighthouse/`.
+- README updated with today's numbers, and the earlier report-page SEO 90 note
+  corrected: that run did not reproduce, and the page scores 100 on SEO now.
+
+**Learned:** The catalogue is the file every number in the product depends on, and
+it had no tests of its own until today. The interesting one is the cache-read
+rule: a cached token that costs more than a fresh one would make the caching lever
+report a negative saving, and nothing would have caught it. Also, Lighthouse
+scores move a few points between runs on the same commit (99 then 97 on home), so
+a single point drop is noise unless it repeats.
+
+**Stuck on:** Nothing today. The SEO 90 from the earlier run is still unexplained,
+but it did not reproduce in two runs since, and the meta description is in the
+served HTML.
+
+**Tomorrow:** The full clause-by-clause pass over the brief, and the Day 5 entry.

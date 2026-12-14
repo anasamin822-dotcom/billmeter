@@ -36,13 +36,14 @@ after the fact:
 
 | Page | Performance | Accessibility | Best Practices | SEO |
 | --- | --- | --- | --- | --- |
-| Home | 99 | 100 | 100 | 100 |
-| A shared report (`/r/...`) | 99 | 100 | 100 | 90 |
+| Home | 97 | 100 | 100 | 100 |
+| A shared report (`/r/...`) | 96 | 100 | 100 | 100 |
 
-Both JSON reports are in `docs/lighthouse/`. The report page's SEO 90 is
-Lighthouse reporting no meta description; the served HTML has one (a `curl` of the
-page shows it), so I left the number as measured instead of changing the page to
-satisfy the tool. LCP is about 1.0-1.3 s on a throttled mobile profile.
+Both JSON reports are in `docs/lighthouse/`, from a run on 14 December 2026. LCP
+is 0.9-1.2 s on a throttled mobile profile. An earlier run scored the report page
+90 on SEO for a missing meta description that the served HTML clearly has; it has
+not reproduced since, so I treat that run as a snapshot artefact rather than a
+page defect.
 
 ## What it does
 
@@ -79,7 +80,7 @@ npm run dev        # http://localhost:3000
 Node 20 or newer. Tests, lint and type-check:
 
 ```bash
-npm test           # 56 tests, vitest
+npm test           # 63 tests, vitest
 npm run lint
 npm run typecheck
 npm run build
