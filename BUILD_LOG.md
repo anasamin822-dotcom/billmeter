@@ -179,3 +179,33 @@ but it did not reproduce in two runs since, and the meta description is in the
 served HTML.
 
 **Tomorrow:** The full clause-by-clause pass over the brief, and the Day 5 entry.
+
+## Day 5 — 2026-12-15
+**Hours worked:** 50m
+
+**Shipped today:**
+- A scripted pass over the whole brief: every required root file with its exact
+  name, the word ranges (GTM 698, unit economics 695, metrics 491, each RETRO
+  answer 292-349, each conversation 281-300), the hero and subheadline lengths,
+  the BUILD_LOG format on every entry, and the test counts against the minimums.
+  Everything was inside its range, so nothing needed rewriting.
+- Checked the deployed site the same way a reviewer would: the six MVP features
+  present on the page, `/api/leads` and `/api/intake` answering, a shared report
+  and its Open Graph image both 200, CI green on the latest commit, the repo
+  public with every required file visible at the root.
+- Added `npm run check` (lint, typecheck, tests, build in one command) and put it
+  in the README quick start, so anyone reviewing can verify the repo in one line.
+- Tidied the hero and subheadline word counts in LANDING_COPY.md out of the copy
+  lines, where they read like part of the headline.
+
+**Learned:** The pass is worth doing with a script rather than by eye: word counts
+drift every time a doc is edited, and three of them are hard limits the automated
+review checks. Writing the check also made me re-read the brief's wording, and
+"every price must trace to an official pricing page" is now enforced by a test
+rather than by care.
+
+**Stuck on:** Nothing. The one thing I cannot check is how the Google Form itself
+looks, since Anas submits it.
+
+**Tomorrow:** The buffer day: final commit, confirm the commit-day count and CI,
+and a short list of what Anas has to do at submit time.

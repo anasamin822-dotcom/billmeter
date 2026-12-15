@@ -84,6 +84,7 @@ npm test           # 63 tests, vitest
 npm run lint
 npm run typecheck
 npm run build
+npm run check      # all four, in that order
 ```
 
 ### Environment variables

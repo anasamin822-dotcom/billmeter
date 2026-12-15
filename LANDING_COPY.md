@@ -8,10 +8,14 @@ notes after each block are why it says that.
 
 **Eyebrow:** Free · no login · about 30 seconds
 
-**Headline:** Find the cheaper version of your LLM bill. (8 words)
+**Headline:** Find the cheaper version of your LLM bill.
+
+*(8 words.)*
 
 **Subheadline:** See what your workload really costs, which cheaper model does the
-same job, and what caching and batch pricing are worth. (21 words)
+same job, and what caching and batch pricing are worth.
+
+*(21 words.)*
 
 **Primary CTA:** Audit my workload
 
