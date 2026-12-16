@@ -194,6 +194,7 @@ labelled stills.
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) - diagram, data flow, stack, cost and latency bounds
 - [BUILD_LOG.md](BUILD_LOG.md) - one entry per day
+- [DEVLOG.md](DEVLOG.md) - the milestones behind those entries, with the commit for each
 - [RETRO.md](RETRO.md) - five questions, answered
 - [TESTS.md](TESTS.md) - every test, what it covers, how to run it
 - [PRICING_SOURCES.md](PRICING_SOURCES.md) - every price with its official URL and check date
