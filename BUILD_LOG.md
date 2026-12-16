@@ -209,3 +209,33 @@ looks, since Anas submits it.
 
 **Tomorrow:** The buffer day: final commit, confirm the commit-day count and CI,
 and a short list of what Anas has to do at submit time.
+
+## Day 6 — 2026-12-16
+**Hours worked:** 35m
+
+**Shipped today:**
+- Final check on the deployed build rather than the local one: home, a shared
+  report and its Open Graph image all 200; `/api/leads` reports both the database
+  and the mail driver attached; `/api/intake` reports itself configured.
+- Ran the plain-English intake against production with one synthetic sentence
+  ("a support bot on GPT-6-class models, 40k chats a month, long system prompt,
+  plus a nightly job that tags 200k tickets"). It came back in 12.9 s with two
+  lines, the right volumes (40,000 a month and 200,000 a night converted to six
+  million a month), every guessed field listed as inferred, and two assumptions
+  written out. That is the whole AI feature working end to end on the live URL.
+- Scanned the built client bundle for the Gemini key, the Supabase key and the
+  Resend key: none of them appear in `.next/static`.
+- Confirmed the git history has commits on six distinct days inside the window
+  and CI green on the last commit.
+
+**Learned:** Testing the deployed build with a real request found nothing wrong
+today, which is the first time that has happened all week. The useful part was
+watching the intake guess "frontier" for a support bot: it is the conservative
+choice (it rules out downgrades rather than promising savings), and the assumption
+line explains it, which is exactly the behaviour the prompt was written for.
+
+**Stuck on:** Nothing. What is left is Anas submitting the form, which I cannot do
+for him and would not want to.
+
+**Tomorrow:** Deadline day. No engineering planned: the repo, the deployment and
+the docs are the submission.
